@@ -92,6 +92,7 @@ turfsync-client/
 
 ## 5. Live Links & Test Credentials
 
+- **Live Client App:** `https://turfsync-client.vercel.app`
 - **Backend API:** `https://turfsync-server.vercel.app/api/v1`
 - **Client Repo:** `https://github.com/akashdnet/turfsync-client`
 
