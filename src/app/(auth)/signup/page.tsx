@@ -31,6 +31,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/Card";
+import {
+  GoogleAuthButton,
+  IS_GOOGLE_CONFIGURED,
+} from "@/components/auth/GoogleAuthButton";
 
 const signupSchema = z.object({
   name: z
@@ -112,6 +116,33 @@ export default function SignupPage() {
       );
     },
   });
+
+  const googleSignupMutation = useMutation({
+    mutationFn: async (idToken: string) => {
+      const response = await axiosInstance.post<ApiResponse<AuthSessionData>>(
+        "/auth/google",
+        { idToken }
+      );
+      return response.data;
+    },
+    onSuccess: (payload) => {
+      if (!payload.data?.accessToken || !payload.data?.user) {
+        toast.error("Google sign-up failed. Please try again.");
+        return;
+      }
+      setAuthSession(payload.data.accessToken, payload.data.user);
+      toast.success(`Welcome to TurfSync, ${payload.data.user.name}!`);
+      router.replace(getDashboardPathByRole(payload.data.user.role));
+    },
+    onError: (error: unknown) => {
+      toast.error(
+        getErrorMessage(error, "Could not continue with Google right now.")
+      );
+    },
+  });
+
+  const isSubmitting =
+    signupMutation.isPending || googleSignupMutation.isPending;
 
   const onSubmit = (values: SignupFormValues): void => {
     signupMutation.mutate(values);
@@ -296,11 +327,37 @@ export default function SignupPage() {
                     size="lg"
                     className="w-full"
                     isLoading={signupMutation.isPending}
-                    disabled={signupMutation.isPending}
+                    disabled={isSubmitting}
                   >
                     Create Account
                   </Button>
                 </form>
+
+                {IS_GOOGLE_CONFIGURED ? (
+                  <>
+                    <div className="relative">
+                      <div
+                        className="absolute inset-0 flex items-center"
+                        aria-hidden="true"
+                      >
+                        <div className="w-full border-t border-slate-200" />
+                      </div>
+                      <div className="relative flex justify-center text-xs uppercase tracking-wide">
+                        <span className="bg-white px-3 font-medium text-slate-500">
+                          Or continue with
+                        </span>
+                      </div>
+                    </div>
+
+                    <GoogleAuthButton
+                      text="continue_with"
+                      disabled={isSubmitting}
+                      onCredential={(idToken) =>
+                        googleSignupMutation.mutate(idToken)
+                      }
+                    />
+                  </>
+                ) : null}
 
                 <p className="text-center text-sm text-slate-600">
                   Already have an account?{" "}

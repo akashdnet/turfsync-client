@@ -6,7 +6,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { GoogleLogin, type CredentialResponse } from "@react-oauth/google";
 import {
   Building2,
   Eye,
@@ -34,6 +33,10 @@ import {
   CardTitle,
 } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
+import {
+  GoogleAuthButton,
+  IS_GOOGLE_CONFIGURED,
+} from "@/components/auth/GoogleAuthButton";
 
 const loginSchema = z.object({
   email: z
@@ -81,11 +84,6 @@ const DEMO_ACCOUNTS: readonly DemoAccount[] = [
     icon: ShieldCheck,
   },
 ];
-
-const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
-const IS_GOOGLE_CONFIGURED =
-  GOOGLE_CLIENT_ID.trim().length > 0 &&
-  GOOGLE_CLIENT_ID !== "your-google-oauth-client-id.apps.googleusercontent.com";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -179,14 +177,6 @@ function LoginFormContent() {
       email: account.email,
       password: account.password,
     });
-  };
-
-  const handleGoogleSuccess = (response: CredentialResponse): void => {
-    if (!response.credential) {
-      toast.error("Google did not return a valid sign-in token.");
-      return;
-    }
-    googleLoginMutation.mutate(response.credential);
   };
 
   return (
@@ -312,24 +302,11 @@ function LoginFormContent() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center justify-center">
-                  <div
-                    className={
-                      isSubmitting ? "pointer-events-none opacity-60" : undefined
-                    }
-                  >
-                    <GoogleLogin
-                      onSuccess={handleGoogleSuccess}
-                      onError={() => {
-                        toast.error("Google sign-in was cancelled or failed.");
-                      }}
-                      theme="outline"
-                      size="large"
-                      shape="rectangular"
-                      text="continue_with"
-                    />
-                  </div>
-                </div>
+                <GoogleAuthButton
+                  text="continue_with"
+                  disabled={isSubmitting}
+                  onCredential={(idToken) => googleLoginMutation.mutate(idToken)}
+                />
               </>
             ) : null}
 

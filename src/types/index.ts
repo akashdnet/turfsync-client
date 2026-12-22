@@ -54,9 +54,50 @@ export interface Turf {
   imageUrl?: string | null;
   ownerId: string;
   owner?: Pick<User, "id" | "name" | "email">;
+  isActive?: boolean;
   isDeleted?: boolean;
   createdAt?: string;
   updatedAt?: string;
+}
+
+export type TurfSortOption = "newest" | "price_asc" | "price_desc";
+
+export interface TurfSlotsData {
+  allSlots: string[];
+  bookedSlots: string[];
+  availableSlots: string[];
+}
+
+export interface CreateBookingPayload {
+  turfId: string;
+  bookingDate: string;
+  timeSlot: string;
+}
+
+export interface CreateBookingResponse {
+  booking?: Booking;
+  checkoutUrl?: string | null;
+  id?: string;
+}
+
+export interface VerifyPaymentPayload {
+  sessionId: string;
+}
+
+export interface VerifyPaymentResponse {
+  booking?: Booking;
+  id?: string;
+  turfId?: string;
+  bookingDate?: string;
+  timeSlot?: string;
+  totalAmount?: number;
+  amount?: number;
+  status?: BookingStatus;
+  paymentStatus?: PaymentStatus;
+  turf?: Pick<
+    Turf,
+    "id" | "name" | "location" | "sportType" | "pricePerHour" | "imageUrl"
+  >;
 }
 
 export interface Booking {
