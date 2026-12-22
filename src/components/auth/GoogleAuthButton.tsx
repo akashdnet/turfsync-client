@@ -22,7 +22,7 @@ export function GoogleAuthButton({
   text = "continue_with",
 }: GoogleAuthButtonProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [buttonWidth, setButtonWidth] = useState<number>(360);
+  const [buttonWidth, setButtonWidth] = useState<number | null>(null);
 
   useEffect(() => {
     const element = containerRef.current;
@@ -62,21 +62,23 @@ export function GoogleAuthButton({
       ref={containerRef}
       className={
         disabled
-          ? "flex w-full justify-center pointer-events-none opacity-60"
-          : "flex w-full justify-center"
+          ? "flex min-h-[44px] w-full justify-center pointer-events-none opacity-60"
+          : "flex min-h-[44px] w-full justify-center"
       }
     >
-      <GoogleLogin
-        onSuccess={handleSuccess}
-        onError={() => {
-          toast.error("Google sign-in was cancelled or failed.");
-        }}
-        theme="outline"
-        size="large"
-        shape="rectangular"
-        text={text}
-        width={String(buttonWidth)}
-      />
+      {buttonWidth !== null ? (
+        <GoogleLogin
+          onSuccess={handleSuccess}
+          onError={() => {
+            toast.error("Google sign-in was cancelled or failed.");
+          }}
+          theme="outline"
+          size="large"
+          shape="rectangular"
+          text={text}
+          width={String(buttonWidth)}
+        />
+      ) : null}
     </div>
   );
 }
