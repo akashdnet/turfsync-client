@@ -23,6 +23,8 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/turfs", label: "Browse Turfs" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 function subscribeToAuth(onStoreChange: () => void): () => void {
