@@ -1,0 +1,156 @@
+export type UserRole = "PLAYER" | "OWNER" | "ADMIN";
+
+export type UserStatus = "ACTIVE" | "BLOCKED";
+
+export type SportType = "FOOTBALL" | "CRICKET" | "BADMINTON" | "TENNIS";
+
+export type BookingStatus =
+  | "PENDING"
+  | "PAID"
+  | "APPROVED"
+  | "COMPLETED"
+  | "CANCELLED";
+
+export type PaymentStatus = "UNPAID" | "PAID" | "FAILED";
+
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPage: number;
+}
+
+export interface ApiResponse<T> {
+  success: boolean;
+  statusCode: number;
+  message: string;
+  meta?: PaginationMeta;
+  data?: T;
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  status: UserStatus;
+  isDeleted?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface AuthSessionData {
+  accessToken: string;
+  user: User;
+}
+
+export interface Turf {
+  id: string;
+  name: string;
+  sportType: SportType;
+  location: string;
+  description: string;
+  pricePerHour: number;
+  imageUrl?: string | null;
+  ownerId: string;
+  owner?: Pick<User, "id" | "name" | "email">;
+  isDeleted?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface Booking {
+  id: string;
+  turfId: string;
+  userId: string;
+  bookingDate: string;
+  timeSlot: string;
+  totalAmount: number;
+  status: BookingStatus;
+  paymentStatus: PaymentStatus;
+  stripeSessionId?: string | null;
+  checkoutUrl?: string | null;
+  turf?: Pick<
+    Turf,
+    "id" | "name" | "location" | "sportType" | "pricePerHour" | "imageUrl"
+  >;
+  user?: Pick<User, "id" | "name" | "email">;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface PlayerDashboardStats {
+  totalBookings: number;
+  activeBookings: number;
+  completedBookings: number;
+  totalSpent: number;
+}
+
+export interface RevenueByTurfItem {
+  turfId: string;
+  turfName: string;
+  revenue: number;
+  bookingsCount: number;
+}
+
+export interface OwnerDashboardStats {
+  totalTurfs: number;
+  totalBookings: number;
+  pendingApprovals: number;
+  totalRevenue: number;
+  revenueByTurf: RevenueByTurfItem[];
+}
+
+export interface RevenueByDateItem {
+  date: string;
+  revenue: number;
+  bookingsCount?: number;
+}
+
+export interface UsersByRole {
+  PLAYER: number;
+  OWNER: number;
+  ADMIN: number;
+}
+
+export interface AdminDashboardStats {
+  totalUsers: number;
+  totalTurfs: number;
+  totalBookings: number;
+  platformRevenue: number;
+  revenueByDate: RevenueByDateItem[];
+  usersByRole: UsersByRole;
+}
+
+export interface PaymentRecord {
+  id: string;
+  bookingId?: string;
+  stripeSessionId: string | null;
+  amount: number;
+  paymentStatus: PaymentStatus;
+  bookingStatus: BookingStatus;
+  bookingDate: string;
+  timeSlot: string;
+  player: Pick<User, "id" | "name" | "email">;
+  turf: Pick<Turf, "id" | "name" | "sportType">;
+  createdAt: string;
+}
+
+export interface AdminPaymentsSummary {
+  totalPaidRevenue: number;
+  totalTransactions: number;
+}
+
+export interface AdminPaymentsResponse {
+  summary: AdminPaymentsSummary;
+  payments: PaymentRecord[];
+}
+
+export interface JwtPayload {
+  id?: string;
+  userId?: string;
+  email?: string;
+  role: UserRole;
+  exp: number;
+  iat?: number;
+}
