@@ -28,12 +28,19 @@ export interface ApiResponse<T> {
   data?: T;
 }
 
+export interface UserCounts {
+  turfs: number;
+  bookings: number;
+}
+
 export interface User {
   id: string;
   name: string;
   email: string;
   role: UserRole;
   status: UserStatus;
+  avatarUrl?: string | null;
+  _count?: UserCounts;
   isDeleted?: boolean;
   createdAt?: string;
   updatedAt?: string;
@@ -161,40 +168,43 @@ export interface OwnerDashboardStats {
 export interface RevenueByDateItem {
   date: string;
   revenue: number;
+  count?: number;
   bookingsCount?: number;
 }
 
-export interface UsersByRole {
-  PLAYER: number;
-  OWNER: number;
-  ADMIN: number;
+export interface UsersByRoleItem {
+  role: UserRole;
+  count: number;
 }
 
 export interface AdminDashboardStats {
   totalUsers: number;
   totalTurfs: number;
   totalBookings: number;
-  platformRevenue: number;
+  totalRevenue: number;
   revenueByDate: RevenueByDateItem[];
-  usersByRole: UsersByRole;
+  usersByRole: UsersByRoleItem[];
+  bookingsByStatus?: BookingsByStatusItem[];
 }
 
 export interface PaymentRecord {
   id: string;
-  bookingId?: string;
+  turfId?: string;
+  playerId?: string;
   stripeSessionId: string | null;
-  amount: number;
+  totalAmount: number;
   paymentStatus: PaymentStatus;
-  bookingStatus: BookingStatus;
+  status: BookingStatus;
   bookingDate: string;
   timeSlot: string;
+  paidAt?: string | null;
   player: Pick<User, "id" | "name" | "email">;
-  turf: Pick<Turf, "id" | "name" | "sportType">;
+  turf: Pick<Turf, "id" | "name" | "sportType"> & { location?: string };
   createdAt: string;
 }
 
 export interface AdminPaymentsSummary {
-  totalPaidRevenue: number;
+  totalPaidAmount: number;
   totalTransactions: number;
 }
 
