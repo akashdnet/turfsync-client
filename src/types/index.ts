@@ -103,21 +103,33 @@ export interface VerifyPaymentResponse {
 export interface Booking {
   id: string;
   turfId: string;
-  userId: string;
+  userId?: string;
+  playerId?: string;
   bookingDate: string;
   timeSlot: string;
   totalAmount: number;
   status: BookingStatus;
   paymentStatus: PaymentStatus;
   stripeSessionId?: string | null;
+  paidAt?: string | null;
   checkoutUrl?: string | null;
   turf?: Pick<
     Turf,
-    "id" | "name" | "location" | "sportType" | "pricePerHour" | "imageUrl"
-  >;
+    "id" | "name" | "location"
+  > & {
+    sportType?: SportType;
+    pricePerHour?: number;
+    imageUrl?: string | null;
+  };
   user?: Pick<User, "id" | "name" | "email">;
+  player?: Pick<User, "id" | "name" | "email">;
   createdAt?: string;
   updatedAt?: string;
+}
+
+export interface BookingsByStatusItem {
+  status: BookingStatus;
+  count: number;
 }
 
 export interface PlayerDashboardStats {
@@ -125,13 +137,16 @@ export interface PlayerDashboardStats {
   activeBookings: number;
   completedBookings: number;
   totalSpent: number;
+  bookingsByStatus?: BookingsByStatusItem[];
+  recentBookings?: Booking[];
 }
 
 export interface RevenueByTurfItem {
-  turfId: string;
+  turfId?: string;
   turfName: string;
   revenue: number;
-  bookingsCount: number;
+  bookings?: number;
+  bookingsCount?: number;
 }
 
 export interface OwnerDashboardStats {
@@ -139,6 +154,7 @@ export interface OwnerDashboardStats {
   totalBookings: number;
   pendingApprovals: number;
   totalRevenue: number;
+  bookingsByStatus?: BookingsByStatusItem[];
   revenueByTurf: RevenueByTurfItem[];
 }
 
