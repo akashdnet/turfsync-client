@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Building2,
@@ -20,10 +20,9 @@ import { toast } from "sonner";
 import {
   AUTH_CHANGE_EVENT,
   USER_STORAGE_KEY,
-  clearAuthSession,
-  getAccessToken,
+  getAuthSnapshotFromStorage,
   getStoredUser,
-  isAccessTokenValid,
+  performLogout,
 } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 import type { User, UserRole } from "@/types";
@@ -113,23 +112,13 @@ function subscribeToAuth(onStoreChange: () => void): () => void {
 
   window.addEventListener(AUTH_CHANGE_EVENT, onStoreChange);
   window.addEventListener("storage", handleStorage);
+  window.addEventListener("focus", onStoreChange);
 
   return () => {
     window.removeEventListener(AUTH_CHANGE_EVENT, onStoreChange);
     window.removeEventListener("storage", handleStorage);
+    window.removeEventListener("focus", onStoreChange);
   };
-}
-
-function getAuthSnapshot(): string | null {
-  const token = getAccessToken();
-  if (!token || !isAccessTokenValid(token)) {
-    return null;
-  }
-  try {
-    return window.localStorage.getItem(USER_STORAGE_KEY);
-  } catch {
-    return null;
-  }
 }
 
 function getServerAuthSnapshot(): undefined {
@@ -142,13 +131,12 @@ export interface DashboardSidebarProps {
 
 export function DashboardSidebar({ role }: DashboardSidebarProps) {
   const pathname = usePathname();
-  const router = useRouter();
   const queryClient = useQueryClient();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const authSnapshot = useSyncExternalStore(
     subscribeToAuth,
-    getAuthSnapshot,
+    getAuthSnapshotFromStorage,
     getServerAuthSnapshot
   );
 
@@ -159,6 +147,15 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
     }
     return getStoredUser();
   }, [authSnapshot]);
+
+  // If the session is cleared (e.g. from another tab or expired token), leave the dashboard immediately.
+  useEffect(() => {
+    if (mounted && !user) {
+      void queryClient.cancelQueries();
+      queryClient.clear();
+      window.location.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
+    }
+  }, [mounted, user, pathname, queryClient]);
 
   useEffect(() => {
     if (!mobileOpen) {
@@ -174,11 +171,11 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
   }, [mobileOpen]);
 
   const handleLogout = (): void => {
-    clearAuthSession();
-    queryClient.clear();
     setMobileOpen(false);
+    void queryClient.cancelQueries();
+    queryClient.clear();
     toast.success("Logged out successfully");
-    router.push("/login");
+    performLogout("/login");
   };
 
   const navItems = ROLE_NAV_ITEMS[role];

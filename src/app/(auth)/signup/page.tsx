@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Building2,
   Eye,
@@ -73,7 +73,14 @@ const ROLE_OPTIONS = [
 
 export default function SignupPage() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [showPassword, setShowPassword] = useState(false);
+  const [isRedirecting, setIsRedirecting] = useState(false);
+
+  useEffect(() => {
+    router.prefetch("/player/dashboard");
+    router.prefetch("/owner/dashboard");
+  }, [router]);
 
   const {
     register,
@@ -103,14 +110,17 @@ export default function SignupPage() {
     onSuccess: (payload) => {
       if (!payload.data?.accessToken || !payload.data?.user) {
         toast.error("Account created, but session could not be started. Please log in.");
-        router.replace("/login");
+        window.location.replace("/login");
         return;
       }
+      setIsRedirecting(true);
+      queryClient.clear();
       setAuthSession(payload.data.accessToken, payload.data.user);
       toast.success(`Account created! Welcome to TurfSync, ${payload.data.user.name}.`);
-      router.replace(getDashboardPathByRole(payload.data.user.role));
+      window.location.replace(getDashboardPathByRole(payload.data.user.role));
     },
     onError: (error: unknown) => {
+      setIsRedirecting(false);
       toast.error(
         getErrorMessage(error, "Could not create your account. Please try again.")
       );
@@ -130,11 +140,14 @@ export default function SignupPage() {
         toast.error("Google sign-up failed. Please try again.");
         return;
       }
+      setIsRedirecting(true);
+      queryClient.clear();
       setAuthSession(payload.data.accessToken, payload.data.user);
       toast.success(`Welcome to TurfSync, ${payload.data.user.name}!`);
-      router.replace(getDashboardPathByRole(payload.data.user.role));
+      window.location.replace(getDashboardPathByRole(payload.data.user.role));
     },
     onError: (error: unknown) => {
+      setIsRedirecting(false);
       toast.error(
         getErrorMessage(error, "Could not continue with Google right now.")
       );
@@ -142,7 +155,7 @@ export default function SignupPage() {
   });
 
   const isSubmitting =
-    signupMutation.isPending || googleSignupMutation.isPending;
+    signupMutation.isPending || googleSignupMutation.isPending || isRedirecting;
 
   const onSubmit = (values: SignupFormValues): void => {
     signupMutation.mutate(values);
@@ -326,10 +339,10 @@ export default function SignupPage() {
                     type="submit"
                     size="lg"
                     className="w-full"
-                    isLoading={signupMutation.isPending}
+                    isLoading={signupMutation.isPending || isRedirecting}
                     disabled={isSubmitting}
                   >
-                    Create Account
+                    {isRedirecting ? "Opening dashboard..." : "Create Account"}
                   </Button>
                 </form>
 

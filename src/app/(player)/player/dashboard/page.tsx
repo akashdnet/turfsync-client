@@ -96,8 +96,8 @@ export default function PlayerDashboardPage() {
     onSuccess: () => {
       toast.success("Booking cancelled.");
       setPendingAction(null);
-      void queryClient.invalidateQueries({ queryKey: ["player-bookings"] });
-      void queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+      void queryClient.refetchQueries({ queryKey: ["player-bookings"] });
+      void queryClient.refetchQueries({ queryKey: ["dashboard-stats"] });
       void queryClient.invalidateQueries({ queryKey: ["turf-slots"] });
     },
     onError: (error: unknown) => {
@@ -115,8 +115,8 @@ export default function PlayerDashboardPage() {
     onSuccess: () => {
       toast.success("Booking removed.");
       setPendingAction(null);
-      void queryClient.invalidateQueries({ queryKey: ["player-bookings"] });
-      void queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+      void queryClient.refetchQueries({ queryKey: ["player-bookings"] });
+      void queryClient.refetchQueries({ queryKey: ["dashboard-stats"] });
     },
     onError: (error: unknown) => {
       toast.error(getErrorMessage(error, "Could not delete this booking."));

@@ -1,11 +1,11 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Building2,
   Eye,
@@ -87,11 +87,20 @@ const DEMO_ACCOUNTS: readonly DemoAccount[] = [
 
 function LoginFormContent() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const searchParams = useSearchParams();
   const redirectParam = searchParams.get("redirect");
 
   const [showPassword, setShowPassword] = useState(false);
   const [activeDemoRole, setActiveDemoRole] = useState<UserRole | null>(null);
+  const [isRedirecting, setIsRedirecting] = useState(false);
+
+  // Warm dashboard chunks before login completes for near-instant transition.
+  useEffect(() => {
+    router.prefetch("/player/dashboard");
+    router.prefetch("/owner/dashboard");
+    router.prefetch("/admin/dashboard");
+  }, [router]);
 
   const {
     register,
@@ -107,13 +116,15 @@ function LoginFormContent() {
   });
 
   const handleAuthSuccess = (sessionData: AuthSessionData): void => {
+    setIsRedirecting(true);
+    queryClient.clear();
     setAuthSession(sessionData.accessToken, sessionData.user);
     toast.success(`Welcome back, ${sessionData.user.name}!`);
     const targetPath = resolvePostAuthRedirect(
       redirectParam,
       sessionData.user.role
     );
-    router.replace(targetPath);
+    window.location.replace(targetPath);
   };
 
   const loginMutation = useMutation({
@@ -127,15 +138,15 @@ function LoginFormContent() {
     onSuccess: (payload) => {
       if (!payload.data?.accessToken || !payload.data?.user) {
         toast.error("Unexpected login response. Please try again.");
+        setActiveDemoRole(null);
         return;
       }
       handleAuthSuccess(payload.data);
     },
     onError: (error: unknown) => {
-      toast.error(getErrorMessage(error, "Invalid email or password."));
-    },
-    onSettled: () => {
       setActiveDemoRole(null);
+      setIsRedirecting(false);
+      toast.error(getErrorMessage(error, "Invalid email or password."));
     },
   });
 
@@ -155,6 +166,7 @@ function LoginFormContent() {
       handleAuthSuccess(payload.data);
     },
     onError: (error: unknown) => {
+      setIsRedirecting(false);
       toast.error(
         getErrorMessage(error, "Could not sign in with Google right now.")
       );
@@ -162,7 +174,7 @@ function LoginFormContent() {
   });
 
   const isSubmitting =
-    loginMutation.isPending || googleLoginMutation.isPending;
+    loginMutation.isPending || googleLoginMutation.isPending || isRedirecting;
 
   const onSubmit = (values: LoginFormValues): void => {
     setActiveDemoRole(null);
@@ -282,10 +294,15 @@ function LoginFormContent() {
                 type="submit"
                 size="lg"
                 className="w-full"
-                isLoading={loginMutation.isPending && activeDemoRole === null}
+                isLoading={
+                  (loginMutation.isPending || isRedirecting) &&
+                  activeDemoRole === null
+                }
                 disabled={isSubmitting}
               >
-                Sign in
+                {isRedirecting && activeDemoRole === null
+                  ? "Opening dashboard..."
+                  : "Sign in"}
               </Button>
             </form>
 
@@ -324,7 +341,8 @@ function LoginFormContent() {
                 {DEMO_ACCOUNTS.map((account) => {
                   const Icon = account.icon;
                   const isThisLoading =
-                    loginMutation.isPending && activeDemoRole === account.role;
+                    (loginMutation.isPending || isRedirecting) &&
+                    activeDemoRole === account.role;
 
                   return (
                     <Button

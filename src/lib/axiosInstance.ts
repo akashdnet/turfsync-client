@@ -41,7 +41,7 @@ axiosInstance.interceptors.response.use(
       clearAuthSession();
 
       if (!isAuthPage) {
-        window.location.href = "/login";
+        window.location.replace("/login");
       }
     }
 

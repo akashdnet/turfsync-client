@@ -2,18 +2,17 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   AUTH_CHANGE_EVENT,
   USER_STORAGE_KEY,
-  clearAuthSession,
-  getAccessToken,
+  getAuthSnapshotFromStorage,
   getDashboardPathByRole,
   getStoredUser,
-  isAccessTokenValid,
+  performLogout,
 } from "@/lib/auth";
 import type { User } from "@/types";
 import { Badge } from "@/components/ui/Badge";
@@ -36,23 +35,13 @@ function subscribeToAuth(onStoreChange: () => void): () => void {
 
   window.addEventListener(AUTH_CHANGE_EVENT, onStoreChange);
   window.addEventListener("storage", handleStorage);
+  window.addEventListener("focus", onStoreChange);
 
   return () => {
     window.removeEventListener(AUTH_CHANGE_EVENT, onStoreChange);
     window.removeEventListener("storage", handleStorage);
+    window.removeEventListener("focus", onStoreChange);
   };
-}
-
-function getAuthSnapshot(): string | null {
-  const token = getAccessToken();
-  if (!token || !isAccessTokenValid(token)) {
-    return null;
-  }
-  try {
-    return window.localStorage.getItem(USER_STORAGE_KEY);
-  } catch {
-    return null;
-  }
 }
 
 function getServerAuthSnapshot(): undefined {
@@ -61,13 +50,12 @@ function getServerAuthSnapshot(): undefined {
 
 export function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
   const queryClient = useQueryClient();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const authSnapshot = useSyncExternalStore(
     subscribeToAuth,
-    getAuthSnapshot,
+    getAuthSnapshotFromStorage,
     getServerAuthSnapshot
   );
 
@@ -80,11 +68,11 @@ export function Navbar() {
   }, [authSnapshot]);
 
   const handleLogout = (): void => {
-    clearAuthSession();
-    queryClient.clear();
     setMobileMenuOpen(false);
+    void queryClient.cancelQueries();
+    queryClient.clear();
     toast.success("Logged out successfully");
-    router.push("/login");
+    performLogout("/login");
   };
 
   const dashboardHref = user ? getDashboardPathByRole(user.role) : null;

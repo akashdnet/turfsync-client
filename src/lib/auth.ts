@@ -64,6 +64,7 @@ export function setAuthSession(token: string, user: User): void {
 
 export function clearAuthSession(): void {
   Cookies.remove(ACCESS_TOKEN_COOKIE, { path: "/" });
+  Cookies.remove(ACCESS_TOKEN_COOKIE);
 
   if (typeof window !== "undefined") {
     try {
@@ -74,6 +75,25 @@ export function clearAuthSession(): void {
   }
 
   notifyAuthChange();
+}
+
+export function performLogout(redirectTo = "/login"): void {
+  clearAuthSession();
+  if (typeof window !== "undefined") {
+    window.location.replace(redirectTo);
+  }
+}
+
+export function getAuthSnapshotFromStorage(): string | null {
+  const token = getAccessToken();
+  if (!token || !isAccessTokenValid(token)) {
+    return null;
+  }
+  try {
+    return window.localStorage.getItem(USER_STORAGE_KEY);
+  } catch {
+    return null;
+  }
 }
 
 export function getAccessToken(): string | null {
