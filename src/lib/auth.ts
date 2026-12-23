@@ -77,7 +77,14 @@ export function clearAuthSession(): void {
   notifyAuthChange();
 }
 
+let logoutInProgress = false;
+
+export function isLogoutInProgress(): boolean {
+  return logoutInProgress;
+}
+
 export function performLogout(redirectTo = "/login"): void {
+  logoutInProgress = true;
   clearAuthSession();
   if (typeof window !== "undefined") {
     window.location.replace(redirectTo);

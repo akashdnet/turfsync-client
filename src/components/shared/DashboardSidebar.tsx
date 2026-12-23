@@ -22,6 +22,7 @@ import {
   USER_STORAGE_KEY,
   getAuthSnapshotFromStorage,
   getStoredUser,
+  isLogoutInProgress,
   performLogout,
 } from "@/lib/auth";
 import { cn } from "@/lib/utils";
@@ -150,7 +151,7 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
 
   // If the session is cleared (e.g. from another tab or expired token), leave the dashboard immediately.
   useEffect(() => {
-    if (mounted && !user) {
+    if (mounted && !user && !isLogoutInProgress()) {
       void queryClient.cancelQueries();
       queryClient.clear();
       window.location.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
