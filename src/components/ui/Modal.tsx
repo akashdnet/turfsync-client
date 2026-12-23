@@ -74,7 +74,7 @@ export function Modal({
       role="presentation"
     >
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-zinc-950/60 backdrop-blur-xs transition-opacity"
         aria-hidden="true"
         onClick={onClose}
       />
@@ -85,21 +85,21 @@ export function Modal({
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         className={cn(
-          "relative z-10 w-full rounded-xl border border-slate-200 bg-white shadow-xl max-h-[90vh] overflow-y-auto",
+          "relative z-10 w-full rounded-xl border border-stone-200 bg-white shadow-xl max-h-[90vh] overflow-y-auto",
           sizeClasses[size],
           className
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-stone-200 px-6 py-4">
           <div className="space-y-1">
             <h2
               id={titleId}
-              className="text-lg font-semibold leading-tight text-slate-900"
+              className="text-lg font-semibold leading-tight text-zinc-950"
             >
               {title}
             </h2>
             {description ? (
-              <p id={descriptionId} className="text-sm text-slate-600">
+              <p id={descriptionId} className="text-sm text-zinc-600">
                 {description}
               </p>
             ) : null}
@@ -110,7 +110,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer"
+            className="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-stone-100 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

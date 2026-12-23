@@ -96,7 +96,7 @@ export function TurfFilterBar({
   return (
     <section
       aria-label="Filter turfs"
-      className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+      className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5"
     >
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
@@ -124,7 +124,7 @@ export function TurfFilterBar({
         <div className="space-y-1.5 lg:col-span-2">
           <label
             htmlFor="turf-sport-filter"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-zinc-700"
           >
             Sport
           </label>
@@ -134,7 +134,7 @@ export function TurfFilterBar({
             onChange={(event) =>
               onChange({ sportType: event.target.value as SportFilterValue })
             }
-            className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            className="h-10 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-zinc-950 transition-colors focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-500/25"
           >
             {SPORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -147,7 +147,7 @@ export function TurfFilterBar({
         <div className="space-y-1.5 lg:col-span-2">
           <label
             htmlFor="turf-sort-filter"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-zinc-700"
           >
             Sort By
           </label>
@@ -157,7 +157,7 @@ export function TurfFilterBar({
             onChange={(event) =>
               onChange({ sortBy: event.target.value as TurfSortOption })
             }
-            className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            className="h-10 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-zinc-950 transition-colors focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-500/25"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>

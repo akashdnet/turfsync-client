@@ -21,13 +21,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 border border-transparent shadow-sm",
+    "bg-lime-400 text-zinc-950 hover:bg-lime-300 active:bg-lime-500 border border-transparent shadow-sm",
   secondary:
-    "bg-slate-900 text-white hover:bg-slate-800 active:bg-slate-950 border border-transparent shadow-sm",
+    "bg-zinc-950 text-white hover:bg-zinc-900 active:bg-zinc-950 border border-transparent shadow-sm",
   outline:
-    "bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100",
+    "bg-white text-zinc-700 border border-stone-300 hover:bg-stone-50 hover:text-zinc-950 active:bg-stone-100",
   ghost:
-    "bg-transparent text-slate-700 border border-transparent hover:bg-slate-100 hover:text-slate-900",
+    "bg-transparent text-zinc-700 border border-transparent hover:bg-stone-100 hover:text-zinc-950",
   danger:
     "bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 border border-transparent shadow-sm",
 };
@@ -65,7 +65,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={isLoading || undefined}
         className={cn(
           "inline-flex items-center justify-center rounded-lg font-medium transition-colors whitespace-nowrap",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2",
           "disabled:pointer-events-none disabled:opacity-60 cursor-pointer",
           variantClasses[variant],
           sizeClasses[size],

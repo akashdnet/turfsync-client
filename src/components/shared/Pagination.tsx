@@ -58,11 +58,11 @@ export function Pagination({
         className
       )}
     >
-      <p className="text-sm text-slate-600">
-        Page <span className="font-semibold text-slate-900">{page}</span> of{" "}
-        <span className="font-semibold text-slate-900">{totalPage}</span>
+      <p className="text-sm text-zinc-600">
+        Page <span className="font-semibold text-zinc-950">{page}</span> of{" "}
+        <span className="font-semibold text-zinc-950">{totalPage}</span>
         {typeof totalItems === "number" ? (
-          <span className="text-slate-500"> ({totalItems} total)</span>
+          <span className="text-zinc-500"> ({totalItems} total)</span>
         ) : null}
       </p>
 
@@ -83,7 +83,7 @@ export function Pagination({
             entry === "ellipsis" ? (
               <span
                 key={`ellipsis-${idx}`}
-                className="px-2 text-sm text-slate-400"
+                className="px-2 text-sm text-zinc-400"
                 aria-hidden="true"
               >
                 &hellip;
@@ -97,10 +97,10 @@ export function Pagination({
                 aria-label={`Page ${entry}`}
                 className={cn(
                   "h-8 min-w-8 rounded-lg px-2.5 text-xs font-semibold transition-colors cursor-pointer",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-1",
                   entry === page
-                    ? "bg-emerald-600 text-white shadow-sm"
-                    : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                    ? "bg-lime-400 text-zinc-950 shadow-sm"
+                    : "border border-stone-300 bg-white text-zinc-700 hover:bg-stone-50"
                 )}
               >
                 {entry}

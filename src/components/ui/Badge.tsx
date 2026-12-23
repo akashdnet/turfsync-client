@@ -15,13 +15,13 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
-  default: "bg-slate-100 text-slate-800 border-slate-200",
-  emerald: "bg-emerald-100 text-emerald-800 border-emerald-200",
+  default: "bg-stone-100 text-zinc-900 border-stone-200",
+  emerald: "bg-lime-100 text-lime-900 border-lime-300",
   amber: "bg-amber-100 text-amber-800 border-amber-200",
   blue: "bg-blue-100 text-blue-800 border-blue-200",
   teal: "bg-teal-100 text-teal-800 border-teal-200",
   rose: "bg-rose-100 text-rose-800 border-rose-200",
-  slate: "bg-slate-900 text-white border-slate-800",
+  slate: "bg-zinc-950 text-white border-zinc-900",
 };
 
 export function Badge({

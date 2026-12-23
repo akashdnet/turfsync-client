@@ -93,21 +93,21 @@ export default function OwnerBookingsPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
           Incoming Bookings
         </h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-zinc-600">
           Review paid reservations, approve match slots, and mark completed
           games.
         </p>
       </div>
 
       <Card>
-        <CardHeader className="space-y-4 border-b border-slate-100 pb-4">
+        <CardHeader className="space-y-4 border-b border-stone-100 pb-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <CardTitle className="text-lg">Booking Queue</CardTitle>
             {meta ? (
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-zinc-500">
                 {meta.total} {meta.total === 1 ? "booking" : "bookings"}
               </span>
             ) : null}
@@ -132,10 +132,10 @@ export default function OwnerBookingsPage() {
                   }}
                   className={cn(
                     "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-1",
                     isActive
-                      ? "border-emerald-600 bg-emerald-600 text-white"
-                      : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "border-lime-500 bg-lime-400 text-zinc-950"
+                      : "border-stone-200 bg-white text-zinc-600 hover:bg-stone-50 hover:text-zinc-950"
                   )}
                 >
                   {tab.label}
@@ -191,7 +191,7 @@ export default function OwnerBookingsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[780px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <tr className="border-b border-stone-200 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                       <th className="pb-3 pr-4">Player</th>
                       <th className="pb-3 px-4">Turf</th>
                       <th className="pb-3 px-4">Date &amp; Slot</th>
@@ -201,7 +201,7 @@ export default function OwnerBookingsPage() {
                       <th className="pb-3 pl-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-stone-100">
                     {bookings.map((booking) => {
                       const playerInfo = booking.player ?? booking.user;
                       const isRowBusy =
@@ -210,37 +210,37 @@ export default function OwnerBookingsPage() {
                       return (
                         <tr
                           key={booking.id}
-                          className="transition-colors hover:bg-slate-50/70"
+                          className="transition-colors hover:bg-stone-50/70"
                         >
                           <td className="py-4 pr-4">
-                            <p className="font-semibold text-slate-900">
+                            <p className="font-semibold text-zinc-950">
                               {playerInfo?.name ?? "Player"}
                             </p>
                             {playerInfo?.email ? (
-                              <p className="mt-0.5 text-xs text-slate-500">
+                              <p className="mt-0.5 text-xs text-zinc-500">
                                 {playerInfo.email}
                               </p>
                             ) : null}
                           </td>
                           <td className="py-4 px-4">
-                            <p className="font-medium text-slate-900">
+                            <p className="font-medium text-zinc-950">
                               {booking.turf?.name ?? "Turf Venue"}
                             </p>
                             {booking.turf?.location ? (
-                              <p className="mt-0.5 text-xs text-slate-500">
+                              <p className="mt-0.5 text-xs text-zinc-500">
                                 {booking.turf.location}
                               </p>
                             ) : null}
                           </td>
                           <td className="py-4 px-4 whitespace-nowrap">
-                            <p className="font-medium text-slate-900">
+                            <p className="font-medium text-zinc-950">
                               {formatDate(booking.bookingDate)}
                             </p>
-                            <p className="mt-0.5 text-xs text-slate-500">
+                            <p className="mt-0.5 text-xs text-zinc-500">
                               {booking.timeSlot}
                             </p>
                           </td>
-                          <td className="py-4 px-4 font-semibold text-slate-900 whitespace-nowrap">
+                          <td className="py-4 px-4 font-semibold text-zinc-950 whitespace-nowrap">
                             {formatCurrency(booking.totalAmount)}
                           </td>
                           <td className="py-4 px-4">
@@ -319,7 +319,7 @@ export default function OwnerBookingsPage() {
                                   </Button>
                                 </>
                               ) : (
-                                <span className="text-xs text-slate-400">
+                                <span className="text-xs text-zinc-400">
                                   &mdash;
                                 </span>
                               )}

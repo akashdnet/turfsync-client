@@ -214,7 +214,7 @@ export default function TurfDetailsPage() {
         <div className="mb-6">
           <Link
             href="/turfs"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-emerald-700"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 transition-colors hover:text-lime-700"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to all turfs
@@ -248,7 +248,7 @@ export default function TurfDetailsPage() {
         ) : (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="space-y-8 lg:col-span-8">
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm">
+              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-zinc-950 shadow-sm">
                 {turf.imageUrl && !imageFailed ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -258,7 +258,7 @@ export default function TurfDetailsPage() {
                     className="aspect-[16/9] w-full object-cover"
                   />
                 ) : (
-                  <div className="flex aspect-[16/9] w-full flex-col items-center justify-center text-emerald-400">
+                  <div className="flex aspect-[16/9] w-full flex-col items-center justify-center text-lime-400">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -273,7 +273,7 @@ export default function TurfDetailsPage() {
                       <line x1="12" y1="5" x2="12" y2="19" />
                       <circle cx="12" cy="12" r="3" />
                     </svg>
-                    <span className="mt-2 text-sm font-medium text-slate-300">
+                    <span className="mt-2 text-sm font-medium text-stone-300">
                       {SPORT_LABELS[turf.sportType]} Venue
                     </span>
                   </div>
@@ -285,32 +285,32 @@ export default function TurfDetailsPage() {
                   <Badge variant={SPORT_BADGE_VARIANTS[turf.sportType]}>
                     {SPORT_LABELS[turf.sportType]}
                   </Badge>
-                  <span className="inline-flex items-center gap-1.5 text-sm text-slate-600">
+                  <span className="inline-flex items-center gap-1.5 text-sm text-zinc-600">
                     <MapPin
-                      className="h-4 w-4 text-emerald-600"
+                      className="h-4 w-4 text-lime-700"
                       aria-hidden="true"
                     />
                     {turf.location}
                   </span>
                 </div>
 
-                <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                <h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
                   {turf.name}
                 </h1>
 
-                <p className="text-base leading-relaxed text-slate-600">
+                <p className="text-base leading-relaxed text-zinc-600">
                   {turf.description}
                 </p>
 
                 {turf.owner?.name ? (
-                  <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-700">
+                  <div className="inline-flex items-center gap-2 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-sm text-zinc-700">
                     <UserIcon
-                      className="h-4 w-4 text-slate-400"
+                      className="h-4 w-4 text-zinc-400"
                       aria-hidden="true"
                     />
                     <span>
                       Hosted by{" "}
-                      <span className="font-semibold text-slate-900">
+                      <span className="font-semibold text-zinc-950">
                         {turf.owner.name}
                       </span>
                     </span>
@@ -319,7 +319,7 @@ export default function TurfDetailsPage() {
               </div>
 
               <Card>
-                <CardHeader className="border-b border-slate-100 pb-4">
+                <CardHeader className="border-b border-stone-100 pb-4">
                   <CardTitle className="text-xl">Choose Date &amp; Time</CardTitle>
                 </CardHeader>
                 <CardContent className="pt-6">
@@ -337,13 +337,13 @@ export default function TurfDetailsPage() {
             <div className="lg:col-span-4">
               <div className="lg:sticky lg:top-24">
                 <Card>
-                  <CardHeader className="border-b border-slate-100 pb-4">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <CardHeader className="border-b border-stone-100 pb-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                       Booking Summary
                     </p>
-                    <p className="mt-1 text-3xl font-extrabold text-slate-900">
+                    <p className="mt-1 text-3xl font-extrabold text-zinc-950">
                       {formatCurrency(turf.pricePerHour)}
-                      <span className="text-sm font-medium text-slate-500">
+                      <span className="text-sm font-medium text-zinc-500">
                         {" "}
                         / hour
                       </span>
@@ -353,36 +353,36 @@ export default function TurfDetailsPage() {
                   <CardContent className="space-y-5 pt-5">
                     <div className="space-y-3 text-sm">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-slate-600">
+                        <span className="inline-flex items-center gap-1.5 text-zinc-600">
                           <CalendarDays
-                            className="h-4 w-4 text-slate-400"
+                            className="h-4 w-4 text-zinc-400"
                             aria-hidden="true"
                           />
                           Date
                         </span>
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-zinc-950">
                           {formatDate(selectedDate)}
                         </span>
                       </div>
 
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-slate-600">
+                        <span className="inline-flex items-center gap-1.5 text-zinc-600">
                           <Clock
-                            className="h-4 w-4 text-slate-400"
+                            className="h-4 w-4 text-zinc-400"
                             aria-hidden="true"
                           />
                           Time Slot
                         </span>
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-zinc-950">
                           {selectedSlot ?? "Not selected"}
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                        <span className="font-medium text-slate-700">
+                      <div className="flex items-center justify-between gap-2 border-t border-stone-100 pt-3">
+                        <span className="font-medium text-zinc-700">
                           Total Payable
                         </span>
-                        <span className="text-lg font-bold text-emerald-700">
+                        <span className="text-lg font-bold text-lime-700">
                           {formatCurrency(selectedSlot ? turf.pricePerHour : 0)}
                         </span>
                       </div>
@@ -423,9 +423,9 @@ export default function TurfDetailsPage() {
                               : "Select a Time Slot"}
                     </Button>
 
-                    <p className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
+                    <p className="flex items-center justify-center gap-1.5 text-xs text-zinc-500">
                       <ShieldCheck
-                        className="h-3.5 w-3.5 text-emerald-600"
+                        className="h-3.5 w-3.5 text-lime-700"
                         aria-hidden="true"
                       />
                       Secure checkout powered by Stripe (BDT ৳)

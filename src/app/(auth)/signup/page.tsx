@@ -153,41 +153,41 @@ export default function SignupPage() {
       <Navbar />
 
       <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:grid-cols-12">
-          <div className="relative hidden flex-col justify-between bg-slate-900 p-10 text-white lg:col-span-5 lg:flex">
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:grid-cols-12">
+          <div className="relative hidden flex-col justify-between bg-zinc-950 p-10 text-white lg:col-span-5 lg:flex">
             <div
               className="pointer-events-none absolute inset-0 opacity-15"
               aria-hidden="true"
               style={{
                 backgroundImage:
-                  "linear-gradient(to right, #10b981 1px, transparent 1px), linear-gradient(to bottom, #10b981 1px, transparent 1px)",
+                  "linear-gradient(to right, #a3e635 1px, transparent 1px), linear-gradient(to bottom, #a3e635 1px, transparent 1px)",
                 backgroundSize: "40px 40px",
               }}
             />
             <div className="relative space-y-4">
-              <span className="inline-flex items-center rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+              <span className="inline-flex items-center rounded-full border border-lime-400/40 bg-lime-400/15 px-3 py-1 text-xs font-semibold text-lime-300">
                 Join TurfSync
               </span>
               <h1 className="text-3xl font-bold leading-tight tracking-tight">
                 Start booking or listing sports turfs today.
               </h1>
-              <p className="text-sm leading-relaxed text-slate-300">
+              <p className="text-sm leading-relaxed text-stone-300">
                 Create a free Player account to reserve matches in seconds, or
                 register as a Turf Owner to manage schedules and BDT payouts.
               </p>
             </div>
 
-            <ul className="relative space-y-2.5 border-t border-slate-800 pt-6 text-sm text-slate-300">
+            <ul className="relative space-y-2.5 border-t border-zinc-900 pt-6 text-sm text-stone-300">
               <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 rounded-full bg-lime-400" aria-hidden="true" />
                 Live slot locking so the same hour is never double-booked
               </li>
               <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 rounded-full bg-lime-400" aria-hidden="true" />
                 Instant confirmation and payment receipts in BDT (৳)
               </li>
               <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 rounded-full bg-lime-400" aria-hidden="true" />
                 Simple schedule and revenue tracking for turf owners
               </li>
             </ul>
@@ -211,7 +211,7 @@ export default function SignupPage() {
                   noValidate
                 >
                   <fieldset className="space-y-2">
-                    <legend className="text-sm font-medium text-slate-700">
+                    <legend className="text-sm font-medium text-zinc-700">
                       Account Type
                     </legend>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -224,10 +224,10 @@ export default function SignupPage() {
                             key={option.value}
                             className={cn(
                               "relative flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors",
-                              "focus-within:ring-2 focus-within:ring-emerald-600 focus-within:ring-offset-1",
+                              "focus-within:ring-2 focus-within:ring-lime-500 focus-within:ring-offset-1",
                               isSelected
-                                ? "border-emerald-600 bg-emerald-50/70"
-                                : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50",
+                                ? "border-lime-500 bg-lime-50"
+                                : "border-stone-200 bg-white hover:border-stone-300 hover:bg-stone-50",
                               signupMutation.isPending && "pointer-events-none opacity-60"
                             )}
                           >
@@ -242,8 +242,8 @@ export default function SignupPage() {
                               className={cn(
                                 "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
                                 isSelected
-                                  ? "bg-emerald-600 text-white"
-                                  : "bg-slate-100 text-slate-600"
+                                  ? "bg-lime-400 text-zinc-950"
+                                  : "bg-stone-100 text-zinc-600"
                               )}
                             >
                               <Icon className="h-4 w-4" aria-hidden="true" />
@@ -253,13 +253,13 @@ export default function SignupPage() {
                                 className={cn(
                                   "block text-sm font-semibold",
                                   isSelected
-                                    ? "text-emerald-900"
-                                    : "text-slate-900"
+                                    ? "text-lime-950"
+                                    : "text-zinc-950"
                                 )}
                               >
                                 {option.title}
                               </span>
-                              <span className="block text-xs leading-snug text-slate-600">
+                              <span className="block text-xs leading-snug text-zinc-600">
                                 {option.description}
                               </span>
                             </span>
@@ -310,7 +310,7 @@ export default function SignupPage() {
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
                         aria-label={showPassword ? "Hide password" : "Show password"}
-                        className="rounded p-1 text-slate-400 transition-colors hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer"
+                        className="rounded p-1 text-zinc-400 transition-colors hover:text-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 cursor-pointer"
                       >
                         {showPassword ? (
                           <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -340,10 +340,10 @@ export default function SignupPage() {
                         className="absolute inset-0 flex items-center"
                         aria-hidden="true"
                       >
-                        <div className="w-full border-t border-slate-200" />
+                        <div className="w-full border-t border-stone-200" />
                       </div>
                       <div className="relative flex justify-center text-xs uppercase tracking-wide">
-                        <span className="bg-white px-3 font-medium text-slate-500">
+                        <span className="bg-white px-3 font-medium text-zinc-500">
                           Or continue with
                         </span>
                       </div>
@@ -359,11 +359,11 @@ export default function SignupPage() {
                   </>
                 ) : null}
 
-                <p className="text-center text-sm text-slate-600">
+                <p className="text-center text-sm text-zinc-600">
                   Already have an account?{" "}
                   <Link
                     href="/login"
-                    className="font-semibold text-emerald-600 hover:text-emerald-700 hover:underline"
+                    className="font-semibold text-lime-700 hover:text-lime-700 hover:underline"
                   >
                     Log in
                   </Link>

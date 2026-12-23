@@ -87,13 +87,13 @@ export default function AboutPage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-slate-900 text-white">
+        <section className="relative overflow-hidden bg-zinc-950 text-white">
           <div
             className="pointer-events-none absolute inset-0 opacity-15"
             aria-hidden="true"
             style={{
               backgroundImage:
-                "linear-gradient(to right, #10b981 1px, transparent 1px), linear-gradient(to bottom, #10b981 1px, transparent 1px)",
+                "linear-gradient(to right, #a3e635 1px, transparent 1px), linear-gradient(to bottom, #a3e635 1px, transparent 1px)",
               backgroundSize: "48px 48px",
             }}
           />
@@ -101,15 +101,15 @@ export default function AboutPage() {
             <div className="max-w-3xl space-y-5">
               <Badge
                 variant="slate"
-                className="border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+                className="border-lime-400/40 bg-lime-400/15 text-lime-300"
               >
                 About TurfSync
               </Badge>
               <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
                 Built for Bangladesh&apos;s growing{" "}
-                <span className="text-emerald-400">turf culture</span>.
+                <span className="text-lime-400">turf culture</span>.
               </h1>
-              <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="max-w-2xl text-base leading-relaxed text-stone-300 sm:text-lg">
                 We started TurfSync to replace endless phone calls and manual
                 booking notebooks with one crisp, dependable way to find, book,
                 and manage sports venues across cities.
@@ -122,16 +122,16 @@ export default function AboutPage() {
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              <h2 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
                 Less time scheduling, more time on the pitch.
               </h2>
-              <p className="text-base leading-relaxed text-slate-600">
+              <p className="text-base leading-relaxed text-zinc-600">
                 Every week, thousands of friends, office teams, and amateur
                 clubs across Bangladesh try to coordinate a game — only to
                 discover their preferred slot is already taken or pricing is
                 unclear.
               </p>
-              <p className="text-base leading-relaxed text-slate-600">
+              <p className="text-base leading-relaxed text-zinc-600">
                 TurfSync brings live hourly availability, transparent BDT
                 pricing, online checkout, and clean owner management tools into
                 one platform so both players and venue hosts can focus on the
@@ -140,27 +140,27 @@ export default function AboutPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-4 lg:col-span-5">
-              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p className="text-3xl font-extrabold text-emerald-600">17</p>
-                <p className="mt-1 text-xs font-medium text-slate-600">
+              <div className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+                <p className="text-3xl font-extrabold text-lime-700">17</p>
+                <p className="mt-1 text-xs font-medium text-zinc-600">
                   Daily hourly slots from 06:00 to 23:00
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p className="text-3xl font-extrabold text-emerald-600">4</p>
-                <p className="mt-1 text-xs font-medium text-slate-600">
+              <div className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+                <p className="text-3xl font-extrabold text-lime-700">4</p>
+                <p className="mt-1 text-xs font-medium text-zinc-600">
                   Sports: Football, Cricket, Badminton &amp; Tennis
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p className="text-3xl font-extrabold text-emerald-600">৳</p>
-                <p className="mt-1 text-xs font-medium text-slate-600">
+              <div className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+                <p className="text-3xl font-extrabold text-lime-700">৳</p>
+                <p className="mt-1 text-xs font-medium text-zinc-600">
                   Transparent Bangladeshi Taka pricing upfront
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p className="text-3xl font-extrabold text-emerald-600">3</p>
-                <p className="mt-1 text-xs font-medium text-slate-600">
+              <div className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+                <p className="text-3xl font-extrabold text-lime-700">3</p>
+                <p className="mt-1 text-xs font-medium text-zinc-600">
                   Tailored dashboards for Players, Owners &amp; Admins
                 </p>
               </div>
@@ -169,13 +169,13 @@ export default function AboutPage() {
         </section>
 
         {/* Core Pillars */}
-        <section className="border-y border-slate-200 bg-white">
+        <section className="border-y border-stone-200 bg-white">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
             <div className="mx-auto mb-10 max-w-xl space-y-2 text-center">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              <h2 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
                 What Drives TurfSync
               </h2>
-              <p className="text-sm text-slate-600 sm:text-base">
+              <p className="text-sm text-zinc-600 sm:text-base">
                 Simple, practical principles behind every booking flow.
               </p>
             </div>
@@ -186,15 +186,15 @@ export default function AboutPage() {
                 return (
                   <div
                     key={pillar.title}
-                    className="rounded-xl border border-slate-200 bg-slate-50/70 p-6"
+                    className="rounded-xl border border-stone-200 bg-stone-50/70 p-6"
                   >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-600 text-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-lime-400 text-zinc-950">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-4 text-base font-semibold text-slate-900">
+                    <h3 className="mt-4 text-base font-semibold text-zinc-950">
                       {pillar.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
                       {pillar.description}
                     </p>
                   </div>
@@ -207,7 +207,7 @@ export default function AboutPage() {
         {/* Who It's For */}
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto mb-10 max-w-xl space-y-2 text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
               Who Uses TurfSync
             </h2>
           </div>
@@ -218,19 +218,19 @@ export default function AboutPage() {
               return (
                 <div
                   key={group.title}
-                  className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+                  className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-lime-50 text-lime-700">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-slate-900">
+                  <h3 className="mt-4 text-lg font-semibold text-zinc-950">
                     {group.title}
                   </h3>
-                  <ul className="mt-3 space-y-2 text-sm text-slate-600">
+                  <ul className="mt-3 space-y-2 text-sm text-zinc-600">
                     {group.points.map((point) => (
                       <li key={point} className="flex items-start gap-2">
                         <span
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-lime-500"
                           aria-hidden="true"
                         />
                         {point}
@@ -244,14 +244,14 @@ export default function AboutPage() {
         </section>
 
         {/* Coverage + CTA */}
-        <section className="border-t border-slate-200 bg-slate-900 text-white">
+        <section className="border-t border-stone-200 bg-zinc-950 text-white">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
             <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
               <div className="max-w-xl space-y-4">
                 <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
                   Growing Across Dhaka &amp; Sylhet
                 </h2>
-                <p className="text-sm text-slate-300 sm:text-base">
+                <p className="text-sm text-stone-300 sm:text-base">
                   Explore active neighborhoods today — or contact us to bring
                   your venue onto TurfSync.
                 </p>
@@ -260,9 +260,9 @@ export default function AboutPage() {
                     <Link
                       key={city}
                       href={`/turfs?location=${encodeURIComponent(city)}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-emerald-500 hover:text-emerald-300"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-stone-200 transition-colors hover:border-lime-400 hover:text-lime-300"
                     >
-                      <MapPin className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                      <MapPin className="h-3 w-3 text-lime-400" aria-hidden="true" />
                       {city}
                     </Link>
                   ))}
@@ -282,7 +282,7 @@ export default function AboutPage() {
                   <Button
                     variant="outline"
                     size="lg"
-                    className="border-slate-600 bg-slate-800 text-white hover:bg-slate-700 hover:text-white"
+                    className="border-zinc-600 bg-zinc-900 text-white hover:bg-zinc-700 hover:text-white"
                   >
                     Contact Team
                   </Button>

@@ -90,15 +90,15 @@ export function Navbar() {
   const dashboardHref = user ? getDashboardPathByRole(user.role) : null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-stone-200 bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-8">
           <Link
             href="/"
-            className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 rounded-lg"
+            className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 rounded-lg"
             onClick={() => setMobileMenuOpen(false)}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-sm">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-lime-400 text-zinc-950 shadow-sm">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -114,8 +114,8 @@ export function Navbar() {
                 <circle cx="12" cy="12" r="2.5" />
               </svg>
             </span>
-            <span className="text-lg font-bold tracking-tight text-slate-900">
-              Turf<span className="text-emerald-600">Sync</span>
+            <span className="text-lg font-bold tracking-tight text-zinc-950">
+              Turf<span className="text-lime-700">Sync</span>
             </span>
           </Link>
 
@@ -133,8 +133,8 @@ export function Navbar() {
                   className={cn(
                     "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                      ? "bg-lime-50 text-lime-700"
+                      : "text-zinc-600 hover:bg-stone-100 hover:text-zinc-950"
                   )}
                 >
                   {link.label}
@@ -146,11 +146,11 @@ export function Navbar() {
 
         <div className="hidden md:flex items-center gap-3">
           {!mounted ? (
-            <div className="h-9 w-40 animate-pulse rounded-lg bg-slate-100" />
+            <div className="h-9 w-40 animate-pulse rounded-lg bg-stone-100" />
           ) : user && dashboardHref ? (
             <>
-              <div className="flex items-center gap-2 pr-2 border-r border-slate-200">
-                <span className="max-w-36 truncate text-sm font-medium text-slate-900">
+              <div className="flex items-center gap-2 pr-2 border-r border-stone-200">
+                <span className="max-w-36 truncate text-sm font-medium text-zinc-950">
                   {user.name}
                 </span>
                 <Badge variant="emerald">{user.role}</Badge>
@@ -191,7 +191,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex md:hidden items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer"
+          className="inline-flex md:hidden items-center justify-center rounded-lg p-2 text-zinc-600 hover:bg-stone-100 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 cursor-pointer"
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -208,7 +208,7 @@ export function Navbar() {
       {mobileMenuOpen ? (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-slate-200 bg-white md:hidden"
+          className="border-t border-stone-200 bg-white md:hidden"
         >
           <div className="space-y-1 px-4 py-3">
             {NAV_LINKS.map((link) => {
@@ -225,8 +225,8 @@ export function Navbar() {
                   className={cn(
                     "block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "text-slate-700 hover:bg-slate-100"
+                      ? "bg-lime-50 text-lime-700"
+                      : "text-zinc-700 hover:bg-stone-100"
                   )}
                 >
                   {link.label}
@@ -235,15 +235,15 @@ export function Navbar() {
             })}
           </div>
 
-          <div className="border-t border-slate-200 px-4 py-3 space-y-2">
+          <div className="border-t border-stone-200 px-4 py-3 space-y-2">
             {mounted && user && dashboardHref ? (
               <>
                 <div className="flex items-center justify-between px-1 pb-2">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900">
+                    <p className="truncate text-sm font-semibold text-zinc-950">
                       {user.name}
                     </p>
-                    <p className="truncate text-xs text-slate-500">
+                    <p className="truncate text-xs text-zinc-500">
                       {user.email}
                     </p>
                   </div>

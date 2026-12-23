@@ -28,8 +28,8 @@ export function ErrorState({
       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600">
         <AlertCircle className="h-6 w-6" aria-hidden="true" />
       </div>
-      <h3 className="mt-4 text-base font-semibold text-slate-900">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm text-slate-600">{message}</p>
+      <h3 className="mt-4 text-base font-semibold text-zinc-950">{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm text-zinc-600">{message}</p>
       {onRetry ? (
         <div className="mt-5">
           <Button

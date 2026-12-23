@@ -2,9 +2,11 @@
 
 @theme inline {
   --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --color-brand: #059669;
-  --color-brand-hover: #047857;
-  --color-brand-tint: #ecfdf5;
+  --color-brand: #a3e635;
+  --color-brand-hover: #bef264;
+  --color-brand-deep: #4d7c0f;
+  --color-brand-tint: #f7fee7;
+  --color-arena: #09090b;
 }
 
 @layer base {
@@ -13,6 +15,6 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 font-sans antialiased;
+    @apply bg-stone-50 text-zinc-950 font-sans antialiased;
   }
 }

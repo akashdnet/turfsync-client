@@ -68,13 +68,13 @@ function PaymentSuccessContent() {
       <Card className="mx-auto max-w-lg">
         <CardContent className="flex flex-col items-center py-14 text-center">
           <Loader2
-            className="h-10 w-10 animate-spin text-emerald-600"
+            className="h-10 w-10 animate-spin text-lime-700"
             aria-hidden="true"
           />
-          <h1 className="mt-5 text-xl font-bold text-slate-900">
+          <h1 className="mt-5 text-xl font-bold text-zinc-950">
             Confirming your payment...
           </h1>
-          <p className="mt-2 max-w-sm text-sm text-slate-600">
+          <p className="mt-2 max-w-sm text-sm text-zinc-600">
             Please wait a moment while we verify your transaction and finalize
             your turf booking.
           </p>
@@ -117,19 +117,19 @@ function PaymentSuccessContent() {
 
   return (
     <Card className="mx-auto max-w-xl overflow-hidden">
-      <div className="bg-emerald-600 px-6 py-8 text-center text-white">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/15">
-          <CheckCircle2 className="h-8 w-8 text-white" aria-hidden="true" />
+      <div className="bg-zinc-950 px-6 py-8 text-center text-white">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-lime-400/20 text-lime-400">
+          <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
         </div>
         <h1 className="mt-4 text-2xl font-bold tracking-tight">
           Booking Confirmed!
         </h1>
-        <p className="mt-1.5 text-sm text-emerald-50">
+        <p className="mt-1.5 text-sm text-lime-100">
           Your payment went through and your turf slot is now locked in.
         </p>
       </div>
 
-      <CardHeader className="border-b border-slate-100 pb-4">
+      <CardHeader className="border-b border-stone-100 pb-4">
         <div className="flex items-center justify-between gap-3">
           <CardTitle className="text-lg">Payment Receipt</CardTitle>
           <Badge variant="blue">PAID</Badge>
@@ -139,11 +139,11 @@ function PaymentSuccessContent() {
       <CardContent className="space-y-5 pt-5">
         <div className="space-y-3 text-sm">
           <div className="flex items-start justify-between gap-4">
-            <span className="text-slate-600">Venue</span>
+            <span className="text-zinc-600">Venue</span>
             <div className="text-right">
-              <p className="font-semibold text-slate-900">{turfName}</p>
+              <p className="font-semibold text-zinc-950">{turfName}</p>
               {turfLocation ? (
-                <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-slate-500">
+                <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-zinc-500">
                   <MapPin className="h-3 w-3" aria-hidden="true" />
                   {turfLocation}
                 </p>
@@ -153,14 +153,14 @@ function PaymentSuccessContent() {
 
           {bookingDate ? (
             <div className="flex items-center justify-between gap-4">
-              <span className="inline-flex items-center gap-1.5 text-slate-600">
+              <span className="inline-flex items-center gap-1.5 text-zinc-600">
                 <CalendarDays
-                  className="h-4 w-4 text-slate-400"
+                  className="h-4 w-4 text-zinc-400"
                   aria-hidden="true"
                 />
                 Match Date
               </span>
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-zinc-950">
                 {formatDate(bookingDate)}
               </span>
             </div>
@@ -168,17 +168,17 @@ function PaymentSuccessContent() {
 
           {timeSlot ? (
             <div className="flex items-center justify-between gap-4">
-              <span className="inline-flex items-center gap-1.5 text-slate-600">
-                <Clock className="h-4 w-4 text-slate-400" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-zinc-600">
+                <Clock className="h-4 w-4 text-zinc-400" aria-hidden="true" />
                 Time Slot
               </span>
-              <span className="font-semibold text-slate-900">{timeSlot}</span>
+              <span className="font-semibold text-zinc-950">{timeSlot}</span>
             </div>
           ) : null}
 
-          <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-3">
-            <span className="font-medium text-slate-700">Amount Paid</span>
-            <span className="text-xl font-extrabold text-emerald-700">
+          <div className="flex items-center justify-between gap-4 border-t border-stone-100 pt-3">
+            <span className="font-medium text-zinc-700">Amount Paid</span>
+            <span className="text-xl font-extrabold text-lime-700">
               {formatCurrency(amount)}
             </span>
           </div>
@@ -210,10 +210,10 @@ function PaymentSuccessFallback() {
     <Card className="mx-auto max-w-lg">
       <CardContent className="flex flex-col items-center py-14 text-center">
         <Loader2
-          className="h-10 w-10 animate-spin text-emerald-600"
+          className="h-10 w-10 animate-spin text-lime-700"
           aria-hidden="true"
         />
-        <p className="mt-4 text-sm text-slate-600">Loading payment details...</p>
+        <p className="mt-4 text-sm text-zinc-600">Loading payment details...</p>
       </CardContent>
     </Card>
   );

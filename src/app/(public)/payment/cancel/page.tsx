@@ -17,11 +17,11 @@ export default function PaymentCancelPage() {
               <XCircle className="h-8 w-8" aria-hidden="true" />
             </div>
 
-            <h1 className="mt-5 text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="mt-5 text-2xl font-bold tracking-tight text-zinc-950">
               Payment Cancelled
             </h1>
 
-            <p className="mt-2.5 max-w-md text-sm leading-relaxed text-slate-600">
+            <p className="mt-2.5 max-w-md text-sm leading-relaxed text-zinc-600">
               Your checkout was cancelled and no charge was made to your card.
               You can return to browse open turfs or review your pending bookings
               anytime.

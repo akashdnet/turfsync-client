@@ -180,34 +180,34 @@ function LoginFormContent() {
   };
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:grid-cols-12">
-      <div className="relative hidden flex-col justify-between bg-slate-900 p-10 text-white lg:col-span-5 lg:flex">
+    <div className="mx-auto grid w-full max-w-5xl grid-cols-1 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:grid-cols-12">
+      <div className="relative hidden flex-col justify-between bg-zinc-950 p-10 text-white lg:col-span-5 lg:flex">
         <div
           className="pointer-events-none absolute inset-0 opacity-15"
           aria-hidden="true"
           style={{
             backgroundImage:
-              "linear-gradient(to right, #10b981 1px, transparent 1px), linear-gradient(to bottom, #10b981 1px, transparent 1px)",
+              "linear-gradient(to right, #a3e635 1px, transparent 1px), linear-gradient(to bottom, #a3e635 1px, transparent 1px)",
             backgroundSize: "40px 40px",
           }}
         />
         <div className="relative space-y-4">
-          <span className="inline-flex items-center rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+          <span className="inline-flex items-center rounded-full border border-lime-400/40 bg-lime-400/15 px-3 py-1 text-xs font-semibold text-lime-300">
             Member Sign In
           </span>
           <h1 className="text-3xl font-bold leading-tight tracking-tight">
             Pick your pitch, lock your slot, and play on time.
           </h1>
-          <p className="text-sm leading-relaxed text-slate-300">
+          <p className="text-sm leading-relaxed text-stone-300">
             Log in to book hourly matches in BDT, view upcoming games, or
             manage your turf listings and booking approvals.
           </p>
         </div>
 
-        <div className="relative space-y-3 border-t border-slate-800 pt-6 text-sm text-slate-300">
+        <div className="relative space-y-3 border-t border-zinc-900 pt-6 text-sm text-stone-300">
           <div className="flex items-center justify-between gap-4">
             <span>Currency</span>
-            <span className="font-semibold text-emerald-400">BDT (৳)</span>
+            <span className="font-semibold text-lime-400">BDT (৳)</span>
           </div>
           <div className="flex items-center justify-between gap-4">
             <span>Dashboards</span>
@@ -266,7 +266,7 @@ function LoginFormContent() {
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="rounded p-1 text-slate-400 transition-colors hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer"
+                    className="rounded p-1 text-zinc-400 transition-colors hover:text-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 cursor-pointer"
                   >
                     {showPassword ? (
                       <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -293,10 +293,10 @@ function LoginFormContent() {
               <>
                 <div className="relative">
                   <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                    <div className="w-full border-t border-slate-200" />
+                    <div className="w-full border-t border-stone-200" />
                   </div>
                   <div className="relative flex justify-center text-xs uppercase tracking-wide">
-                    <span className="bg-white px-3 font-medium text-slate-500">
+                    <span className="bg-white px-3 font-medium text-zinc-500">
                       Or continue with
                     </span>
                   </div>
@@ -310,12 +310,12 @@ function LoginFormContent() {
               </>
             ) : null}
 
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div className="space-y-3 rounded-xl border border-stone-200 bg-stone-50 p-4">
               <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-700">
+                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-700">
                   Quick Demo Access
                 </p>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-zinc-500">
                   Explore any role instantly
                 </span>
               </div>
@@ -335,7 +335,7 @@ function LoginFormContent() {
                       onClick={() => handleDemoLogin(account)}
                       isLoading={isThisLoading}
                       disabled={isSubmitting}
-                      leftIcon={<Icon className="h-3.5 w-3.5 text-emerald-600" />}
+                      leftIcon={<Icon className="h-3.5 w-3.5 text-lime-700" />}
                       className="h-10 w-full justify-center gap-2"
                       title={account.hint}
                     >
@@ -346,11 +346,11 @@ function LoginFormContent() {
               </div>
             </div>
 
-            <p className="text-center text-sm text-slate-600">
+            <p className="text-center text-sm text-zinc-600">
               Don&apos;t have an account?{" "}
               <Link
                 href="/signup"
-                className="font-semibold text-emerald-600 hover:text-emerald-700 hover:underline"
+                className="font-semibold text-lime-700 hover:text-lime-700 hover:underline"
               >
                 Create one
               </Link>
@@ -364,7 +364,7 @@ function LoginFormContent() {
 
 function LoginFormSkeleton() {
   return (
-    <div className="mx-auto w-full max-w-5xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="mx-auto w-full max-w-5xl rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <Skeleton className="hidden h-96 lg:col-span-5 lg:block" />
         <div className="space-y-4 lg:col-span-7">

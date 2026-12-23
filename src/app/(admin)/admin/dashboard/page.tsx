@@ -79,10 +79,10 @@ export default function AdminDashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
             Admin Dashboard
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-zinc-600">
             Overview of users, listed turfs, bookings, and platform revenue in
             BDT (৳).
           </p>
@@ -174,18 +174,18 @@ export default function AdminDashboardPage() {
                   return (
                     <div
                       key={entry.role}
-                      className="flex items-start justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/60 p-5"
+                      className="flex items-start justify-between gap-4 rounded-xl border border-stone-200 bg-stone-50/60 p-5"
                     >
                       <div className="space-y-2">
                         <StatusBadge value={entry.role} />
-                        <p className="text-2xl font-bold text-slate-900">
+                        <p className="text-2xl font-bold text-zinc-950">
                           {count}
                         </p>
-                        <p className="text-xs text-slate-600">
+                        <p className="text-xs text-zinc-600">
                           {entry.description}
                         </p>
                       </div>
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white border border-slate-200 text-emerald-600">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white border border-stone-200 text-lime-700">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
                     </div>

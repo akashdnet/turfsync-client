@@ -216,10 +216,10 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
           User Management
         </h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-zinc-600">
           Search accounts, update roles, block or unblock access, and remove
           inactive users.
         </p>
@@ -227,7 +227,7 @@ export default function AdminUsersPage() {
 
       <section
         aria-label="Filter users"
-        className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+        className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5"
       >
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -244,7 +244,7 @@ export default function AdminUsersPage() {
           <div className="space-y-1.5 md:col-span-3">
             <label
               htmlFor="admin-user-role-filter"
-              className="block text-sm font-medium text-slate-700"
+              className="block text-sm font-medium text-zinc-700"
             >
               Role
             </label>
@@ -255,7 +255,7 @@ export default function AdminUsersPage() {
                 setRoleFilter(event.target.value as RoleFilter);
                 setPage(1);
               }}
-              className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+              className="h-10 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-zinc-950 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-500/25"
             >
               <option value="ALL">All Roles</option>
               <option value="PLAYER">Player</option>
@@ -267,7 +267,7 @@ export default function AdminUsersPage() {
           <div className="space-y-1.5 md:col-span-3">
             <label
               htmlFor="admin-user-status-filter"
-              className="block text-sm font-medium text-slate-700"
+              className="block text-sm font-medium text-zinc-700"
             >
               Status
             </label>
@@ -278,7 +278,7 @@ export default function AdminUsersPage() {
                 setStatusFilter(event.target.value as StatusFilter);
                 setPage(1);
               }}
-              className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+              className="h-10 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-zinc-950 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-500/25"
             >
               <option value="ALL">All Statuses</option>
               <option value="ACTIVE">Active</option>
@@ -303,11 +303,11 @@ export default function AdminUsersPage() {
       </section>
 
       <Card>
-        <CardHeader className="border-b border-slate-100 pb-4">
+        <CardHeader className="border-b border-stone-100 pb-4">
           <div className="flex items-center justify-between">
             <CardTitle className="text-lg">Accounts</CardTitle>
             {meta ? (
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-zinc-500">
                 {meta.total} {meta.total === 1 ? "user" : "users"}
               </span>
             ) : null}
@@ -346,7 +346,7 @@ export default function AdminUsersPage() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[780px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <tr className="border-b border-stone-200 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                       <th className="pb-3 pr-4">User</th>
                       <th className="pb-3 px-4">Role</th>
                       <th className="pb-3 px-4">Status</th>
@@ -354,7 +354,7 @@ export default function AdminUsersPage() {
                       <th className="pb-3 pl-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-stone-100">
                     {users.map((account) => {
                       const isSelf = currentUser?.id === account.id;
                       const isRowBusy =
@@ -365,18 +365,18 @@ export default function AdminUsersPage() {
                       return (
                         <tr
                           key={account.id}
-                          className="transition-colors hover:bg-slate-50/70"
+                          className="transition-colors hover:bg-stone-50/70"
                         >
                           <td className="py-4 pr-4">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-semibold text-slate-900">
+                              <span className="font-semibold text-zinc-950">
                                 {account.name}
                               </span>
                               {isSelf ? (
                                 <Badge variant="emerald">Current user</Badge>
                               ) : null}
                             </div>
-                            <p className="mt-0.5 text-xs text-slate-500">
+                            <p className="mt-0.5 text-xs text-zinc-500">
                               {account.email}
                             </p>
                           </td>
@@ -395,7 +395,7 @@ export default function AdminUsersPage() {
                                     role: event.target.value as UserRole,
                                   })
                                 }
-                                className="h-8 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold text-slate-800 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 disabled:cursor-not-allowed disabled:opacity-60"
+                                className="h-8 rounded-lg border border-stone-300 bg-white px-2.5 text-xs font-semibold text-zinc-900 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-500/25 disabled:cursor-not-allowed disabled:opacity-60"
                               >
                                 <option value="PLAYER">PLAYER</option>
                                 <option value="OWNER">OWNER</option>
@@ -408,7 +408,7 @@ export default function AdminUsersPage() {
                             <StatusBadge value={account.status} />
                           </td>
 
-                          <td className="py-4 px-4 text-xs text-slate-600 whitespace-nowrap">
+                          <td className="py-4 px-4 text-xs text-zinc-600 whitespace-nowrap">
                             {account.createdAt
                               ? formatDate(account.createdAt)
                               : "—"}
@@ -416,7 +416,7 @@ export default function AdminUsersPage() {
 
                           <td className="py-4 pl-4 text-right">
                             {isSelf ? (
-                              <span className="text-xs font-medium text-slate-400">
+                              <span className="text-xs font-medium text-zinc-400">
                                 Current user
                               </span>
                             ) : (
@@ -436,7 +436,7 @@ export default function AdminUsersPage() {
                                     account.status === "ACTIVE" ? (
                                       <Ban className="h-3.5 w-3.5 text-amber-600" />
                                     ) : (
-                                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                                      <CheckCircle2 className="h-3.5 w-3.5 text-lime-700" />
                                     )
                                   }
                                 >
@@ -491,11 +491,11 @@ export default function AdminUsersPage() {
       >
         {deletingUser ? (
           <div className="space-y-5">
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-sm">
-              <p className="font-semibold text-slate-900">
+            <div className="rounded-lg border border-stone-200 bg-stone-50 p-3.5 text-sm">
+              <p className="font-semibold text-zinc-950">
                 {deletingUser.name}
               </p>
-              <p className="mt-0.5 text-xs text-slate-600">
+              <p className="mt-0.5 text-xs text-zinc-600">
                 {deletingUser.email} · {deletingUser.role}
               </p>
             </div>

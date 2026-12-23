@@ -181,14 +181,14 @@ export function TurfFormModal({ isOpen, onClose, turf }: TurfFormModalProps) {
           <div className="space-y-1.5">
             <label
               htmlFor="turf-form-sport"
-              className="block text-sm font-medium text-slate-700"
+              className="block text-sm font-medium text-zinc-700"
             >
               Sport Type
             </label>
             <select
               id="turf-form-sport"
               disabled={mutation.isPending}
-              className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 disabled:cursor-not-allowed disabled:bg-slate-100"
+              className="h-10 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-zinc-950 transition-colors focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-500/25 disabled:cursor-not-allowed disabled:bg-stone-100"
               {...register("sportType")}
             >
               {SPORT_OPTIONS.map((option) => (
@@ -238,7 +238,7 @@ export function TurfFormModal({ isOpen, onClose, turf }: TurfFormModalProps) {
         <div className="space-y-1.5">
           <label
             htmlFor="turf-form-description"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-zinc-700"
           >
             Description
           </label>
@@ -247,7 +247,7 @@ export function TurfFormModal({ isOpen, onClose, turf }: TurfFormModalProps) {
             rows={3}
             disabled={mutation.isPending}
             placeholder="Describe the playing surface, lighting, seating, and parking facilities..."
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 disabled:cursor-not-allowed disabled:bg-slate-100"
+            className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-zinc-950 placeholder:text-zinc-400 transition-colors focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-500/25 disabled:cursor-not-allowed disabled:bg-stone-100"
             {...register("description")}
           />
           {errors.description?.message ? (
@@ -257,7 +257,7 @@ export function TurfFormModal({ isOpen, onClose, turf }: TurfFormModalProps) {
           ) : null}
         </div>
 
-        <div className="flex flex-col-reverse gap-2.5 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2.5 border-t border-stone-100 pt-4 sm:flex-row sm:justify-end">
           <Button
             type="button"
             variant="outline"

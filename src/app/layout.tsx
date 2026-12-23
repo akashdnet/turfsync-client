@@ -24,7 +24,7 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" className={plusJakartaSans.variable}>
-      <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased flex flex-col">
+      <body className="min-h-screen bg-stone-50 font-sans text-zinc-950 antialiased flex flex-col">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

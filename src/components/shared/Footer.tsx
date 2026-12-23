@@ -13,12 +13,12 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-800 bg-slate-900 text-slate-300">
+    <footer className="border-t border-zinc-900 bg-zinc-950 text-stone-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-sm">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-lime-400 text-zinc-950 shadow-sm">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -35,16 +35,16 @@ export function Footer() {
                 </svg>
               </span>
               <span className="text-lg font-bold tracking-tight text-white">
-                Turf<span className="text-emerald-400">Sync</span>
+                Turf<span className="text-lime-400">Sync</span>
               </span>
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-slate-400">
+            <p className="max-w-xs text-sm leading-relaxed text-zinc-400">
               Instant sports turf discovery, real-time hourly slot booking, and
               secure BDT checkout across Bangladesh.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-emerald-300">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-lime-300">
               <span
-                className="h-2 w-2 rounded-full bg-emerald-400"
+                className="h-2 w-2 rounded-full bg-lime-400"
                 aria-hidden="true"
               />
               All rates in BDT (৳)
@@ -59,7 +59,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/"
-                  className="text-slate-400 transition-colors hover:text-emerald-400"
+                  className="text-zinc-400 transition-colors hover:text-lime-400"
                 >
                   Home
                 </Link>
@@ -67,7 +67,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/turfs"
-                  className="text-slate-400 transition-colors hover:text-emerald-400"
+                  className="text-zinc-400 transition-colors hover:text-lime-400"
                 >
                   Browse Turfs
                 </Link>
@@ -75,7 +75,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="text-slate-400 transition-colors hover:text-emerald-400"
+                  className="text-zinc-400 transition-colors hover:text-lime-400"
                 >
                   About Us
                 </Link>
@@ -83,7 +83,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="text-slate-400 transition-colors hover:text-emerald-400"
+                  className="text-zinc-400 transition-colors hover:text-lime-400"
                 >
                   Contact Support
                 </Link>
@@ -91,7 +91,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/privacy"
-                  className="text-slate-400 transition-colors hover:text-emerald-400"
+                  className="text-zinc-400 transition-colors hover:text-lime-400"
                 >
                   Privacy Policy
                 </Link>
@@ -108,9 +108,9 @@ export function Footer() {
                 <li key={area}>
                   <Link
                     href={`/turfs?location=${encodeURIComponent(area.split(",")[0] ?? area)}`}
-                    className="inline-flex items-center gap-1.5 text-slate-400 transition-colors hover:text-emerald-400"
+                    className="inline-flex items-center gap-1.5 text-zinc-400 transition-colors hover:text-lime-400"
                   >
-                    <MapPin className="h-3.5 w-3.5 text-emerald-500/80" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 text-lime-400/80" aria-hidden="true" />
                     {area}
                   </Link>
                 </li>
@@ -122,21 +122,21 @@ export function Footer() {
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
               Support &amp; Accounts
             </h3>
-            <ul className="space-y-2.5 text-sm text-slate-400">
+            <ul className="space-y-2.5 text-sm text-zinc-400">
               <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-lime-400" aria-hidden="true" />
                 <a
                   href="mailto:support@turfsync.bd"
-                  className="transition-colors hover:text-emerald-400"
+                  className="transition-colors hover:text-lime-400"
                 >
                   support@turfsync.bd
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-lime-400" aria-hidden="true" />
                 <a
                   href="tel:+8801700000000"
-                  className="transition-colors hover:text-emerald-400"
+                  className="transition-colors hover:text-lime-400"
                 >
                   +880 1700-000000
                 </a>
@@ -145,13 +145,13 @@ export function Footer() {
             <div className="flex flex-wrap gap-2 pt-2">
               <Link
                 href="/login"
-                className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-emerald-500 hover:text-emerald-300"
+                className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-stone-200 transition-colors hover:border-lime-400 hover:text-lime-300"
               >
                 Log in
               </Link>
               <Link
                 href="/signup"
-                className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-emerald-700"
+                className="rounded-lg bg-lime-400 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-lime-300"
               >
                 Create Account
               </Link>
@@ -159,7 +159,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-900 pt-6 text-xs text-zinc-500 sm:flex-row">
           <p>&copy; {year} TurfSync. All rights reserved.</p>
           <p>
             Football · Cricket · Badminton · Tennis across Bangladesh

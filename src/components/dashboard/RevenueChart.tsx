@@ -52,13 +52,13 @@ function RevenueTooltip({ active, payload, label }: CustomTooltipProps) {
   const bookings = entry?.payload?.bookings;
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 shadow-lg">
-      <p className="text-xs font-semibold text-slate-900">{label}</p>
-      <p className="mt-1 text-sm font-bold text-emerald-700">
+    <div className="rounded-lg border border-stone-200 bg-white px-3.5 py-2.5 shadow-lg">
+      <p className="text-xs font-semibold text-zinc-950">{label}</p>
+      <p className="mt-1 text-sm font-bold text-lime-700">
         {formatCurrency(revenue)}
       </p>
       {typeof bookings === "number" ? (
-        <p className="mt-0.5 text-xs text-slate-500">
+        <p className="mt-0.5 text-xs text-zinc-500">
           {bookings} {bookings === 1 ? "booking" : "bookings"}
         </p>
       ) : null}
@@ -83,7 +83,7 @@ export function RevenueChart({
       <CardHeader className="pb-4">
         <CardTitle className="text-lg">{title}</CardTitle>
         {description ? (
-          <p className="text-sm text-slate-600">{description}</p>
+          <p className="text-sm text-zinc-600">{description}</p>
         ) : null}
       </CardHeader>
       <CardContent>
@@ -92,7 +92,7 @@ export function RevenueChart({
             icon={<BarChart3 className="h-6 w-6" aria-hidden="true" />}
             title={emptyTitle}
             description={emptyDescription}
-            className="border-slate-200 bg-slate-50/50 py-10"
+            className="border-stone-200 bg-stone-50/50 py-10"
           />
         ) : (
           <div className="h-72 w-full">
@@ -102,12 +102,12 @@ export function RevenueChart({
                   data={data}
                   margin={{ top: 10, right: 16, left: 0, bottom: 8 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" />
                   <XAxis
                     dataKey="label"
                     tickFormatter={truncateLabel}
                     tick={{ fontSize: 12, fill: "#475569" }}
-                    axisLine={{ stroke: "#cbd5e1" }}
+                    axisLine={{ stroke: "#d6d3d1" }}
                     tickLine={false}
                   />
                   <YAxis
@@ -121,9 +121,9 @@ export function RevenueChart({
                   <Area
                     type="monotone"
                     dataKey="revenue"
-                    stroke="#059669"
+                    stroke="#84cc16"
                     strokeWidth={2.5}
-                    fill="#d1fae5"
+                    fill="#ecfccb"
                     fillOpacity={0.75}
                   />
                 </AreaChart>
@@ -132,12 +132,12 @@ export function RevenueChart({
                   data={data}
                   margin={{ top: 10, right: 16, left: 0, bottom: 8 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" vertical={false} />
                   <XAxis
                     dataKey="label"
                     tickFormatter={truncateLabel}
                     tick={{ fontSize: 12, fill: "#475569" }}
-                    axisLine={{ stroke: "#cbd5e1" }}
+                    axisLine={{ stroke: "#d6d3d1" }}
                     tickLine={false}
                   />
                   <YAxis
@@ -149,11 +149,11 @@ export function RevenueChart({
                   />
                   <Tooltip
                     content={<RevenueTooltip />}
-                    cursor={{ fill: "#ecfdf5" }}
+                    cursor={{ fill: "#f7fee7" }}
                   />
                   <Bar
                     dataKey="revenue"
-                    fill="#059669"
+                    fill="#84cc16"
                     radius={[6, 6, 0, 0]}
                     maxBarSize={56}
                   />

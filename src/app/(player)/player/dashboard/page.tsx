@@ -143,10 +143,10 @@ export default function PlayerDashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
             Player Dashboard
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-zinc-600">
             Track upcoming matches, payment receipts, and booking history.
           </p>
         </div>
@@ -197,11 +197,11 @@ export default function PlayerDashboardPage() {
       )}
 
       <Card>
-        <CardHeader className="space-y-4 border-b border-slate-100 pb-4">
+        <CardHeader className="space-y-4 border-b border-stone-100 pb-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <CardTitle className="text-lg">Bookings &amp; Payment History</CardTitle>
             {meta ? (
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-zinc-500">
                 {meta.total} {meta.total === 1 ? "booking" : "bookings"}
               </span>
             ) : null}
@@ -226,10 +226,10 @@ export default function PlayerDashboardPage() {
                   }}
                   className={cn(
                     "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-1",
                     isActive
-                      ? "border-emerald-600 bg-emerald-600 text-white"
-                      : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "border-lime-500 bg-lime-400 text-zinc-950"
+                      : "border-stone-200 bg-white text-zinc-600 hover:bg-stone-50 hover:text-zinc-950"
                   )}
                 >
                   {tab.label}
@@ -291,7 +291,7 @@ export default function PlayerDashboardPage() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[700px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <tr className="border-b border-stone-200 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                       <th className="pb-3 pr-4">Turf</th>
                       <th className="pb-3 px-4">Date &amp; Slot</th>
                       <th className="pb-3 px-4">Amount</th>
@@ -300,7 +300,7 @@ export default function PlayerDashboardPage() {
                       <th className="pb-3 pl-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-stone-100">
                     {bookings.map((booking) => {
                       const canCancel =
                         booking.status === "PENDING" ||
@@ -312,30 +312,30 @@ export default function PlayerDashboardPage() {
                       return (
                         <tr
                           key={booking.id}
-                          className="transition-colors hover:bg-slate-50/70"
+                          className="transition-colors hover:bg-stone-50/70"
                         >
                           <td className="py-4 pr-4">
                             <Link
                               href={`/turfs/${booking.turfId}`}
-                              className="font-semibold text-slate-900 hover:text-emerald-700"
+                              className="font-semibold text-zinc-950 hover:text-lime-700"
                             >
                               {booking.turf?.name ?? "Turf Venue"}
                             </Link>
                             {booking.turf?.location ? (
-                              <p className="mt-0.5 text-xs text-slate-500">
+                              <p className="mt-0.5 text-xs text-zinc-500">
                                 {booking.turf.location}
                               </p>
                             ) : null}
                           </td>
                           <td className="py-4 px-4 whitespace-nowrap">
-                            <p className="font-medium text-slate-900">
+                            <p className="font-medium text-zinc-950">
                               {formatDate(booking.bookingDate)}
                             </p>
-                            <p className="mt-0.5 text-xs text-slate-500">
+                            <p className="mt-0.5 text-xs text-zinc-500">
                               {booking.timeSlot}
                             </p>
                           </td>
-                          <td className="py-4 px-4 font-semibold text-slate-900 whitespace-nowrap">
+                          <td className="py-4 px-4 font-semibold text-zinc-950 whitespace-nowrap">
                             {formatCurrency(booking.totalAmount)}
                           </td>
                           <td className="py-4 px-4">
@@ -378,7 +378,7 @@ export default function PlayerDashboardPage() {
                                 </Button>
                               ) : null}
                               {!canCancel && !canDelete ? (
-                                <span className="text-xs text-slate-400">
+                                <span className="text-xs text-zinc-400">
                                   &mdash;
                                 </span>
                               ) : null}
@@ -425,11 +425,11 @@ export default function PlayerDashboardPage() {
       >
         {pendingAction ? (
           <div className="space-y-5">
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-sm">
-              <p className="font-semibold text-slate-900">
+            <div className="rounded-lg border border-stone-200 bg-stone-50 p-3.5 text-sm">
+              <p className="font-semibold text-zinc-950">
                 {pendingAction.booking.turf?.name ?? "Turf Venue"}
               </p>
-              <p className="mt-1 text-xs text-slate-600">
+              <p className="mt-1 text-xs text-zinc-600">
                 {formatDate(pendingAction.booking.bookingDate)} ·{" "}
                 {pendingAction.booking.timeSlot} ·{" "}
                 {formatCurrency(pendingAction.booking.totalAmount)}

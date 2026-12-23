@@ -39,7 +39,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label ? (
           <label
             htmlFor={inputId}
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-zinc-700"
           >
             {label}
           </label>
@@ -48,7 +48,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         <div className="relative flex items-center">
           {leftIcon ? (
             <span
-              className="pointer-events-none absolute left-3 text-slate-400"
+              className="pointer-events-none absolute left-3 text-zinc-400"
               aria-hidden="true"
             >
               {leftIcon}
@@ -62,12 +62,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={error ? true : undefined}
             aria-describedby={hasMessage ? messageId : undefined}
             className={cn(
-              "h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors",
-              "focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600",
-              "disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500",
+              "h-10 w-full rounded-lg border bg-white px-3 text-sm text-zinc-950 placeholder:text-zinc-400 transition-colors",
+              "focus:outline-none focus:ring-2 focus:ring-lime-500/25 focus:border-lime-500",
+              "disabled:cursor-not-allowed disabled:bg-stone-100 disabled:text-zinc-500",
               error
                 ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/20"
-                : "border-slate-300",
+                : "border-stone-300",
               leftIcon && "pl-9",
               rightElement && "pr-10",
               className
@@ -85,7 +85,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             {error}
           </p>
         ) : helperText ? (
-          <p id={messageId} className="text-xs text-slate-500">
+          <p id={messageId} className="text-xs text-zinc-500">
             {helperText}
           </p>
         ) : null}

@@ -20,23 +20,23 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "rounded-xl border border-slate-200 bg-white p-5 shadow-sm",
+        "rounded-xl border border-stone-200 bg-white p-5 shadow-sm",
         className
       )}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
             {title}
           </p>
-          <p className="text-2xl font-bold tracking-tight text-slate-900">
+          <p className="text-2xl font-bold tracking-tight text-zinc-950">
             {value}
           </p>
           {subtitle ? (
-            <p className="text-xs text-slate-500">{subtitle}</p>
+            <p className="text-xs text-zinc-500">{subtitle}</p>
           ) : null}
         </div>
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-lime-50 text-lime-700">
           {icon}
         </div>
       </div>
@@ -48,7 +48,7 @@ export function StatCardSkeleton() {
   return (
     <div
       aria-hidden="true"
-      className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+      className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 space-y-2">

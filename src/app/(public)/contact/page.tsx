@@ -118,13 +118,13 @@ export default function ContactPage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-slate-900 text-white">
+        <section className="relative overflow-hidden bg-zinc-950 text-white">
           <div
             className="pointer-events-none absolute inset-0 opacity-15"
             aria-hidden="true"
             style={{
               backgroundImage:
-                "linear-gradient(to right, #10b981 1px, transparent 1px), linear-gradient(to bottom, #10b981 1px, transparent 1px)",
+                "linear-gradient(to right, #a3e635 1px, transparent 1px), linear-gradient(to bottom, #a3e635 1px, transparent 1px)",
               backgroundSize: "44px 44px",
             }}
           />
@@ -132,15 +132,15 @@ export default function ContactPage() {
             <div className="max-w-2xl space-y-4">
               <Badge
                 variant="slate"
-                className="border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+                className="border-lime-400/40 bg-lime-400/15 text-lime-300"
               >
                 Contact TurfSync
               </Badge>
               <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
                 Questions about a booking or want to{" "}
-                <span className="text-emerald-400">list your turf</span>?
+                <span className="text-lime-400">list your turf</span>?
               </h1>
-              <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="text-base leading-relaxed text-stone-300 sm:text-lg">
                 Reach out to our team for booking help, venue onboarding,
                 tournament scheduling, or partnership inquiries.
               </p>
@@ -155,17 +155,17 @@ export default function ContactPage() {
               const Icon = card.icon;
               const isInternal = card.href.startsWith("/");
               const content = (
-                <div className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-md transition-all hover:border-emerald-300 hover:shadow-lg">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                <div className="flex h-full flex-col rounded-xl border border-stone-200 bg-white p-6 shadow-md transition-all hover:border-lime-300 hover:shadow-lg">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-lime-50 text-lime-700">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h2 className="mt-4 text-sm font-semibold uppercase tracking-wider text-slate-500">
+                  <h2 className="mt-4 text-sm font-semibold uppercase tracking-wider text-zinc-500">
                     {card.title}
                   </h2>
-                  <p className="mt-1 text-lg font-bold text-slate-900">
+                  <p className="mt-1 text-lg font-bold text-zinc-950">
                     {card.value}
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
                     {card.hint}
                   </p>
                 </div>
@@ -189,10 +189,10 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <Card>
-                <CardHeader className="border-b border-slate-100 pb-4">
+                <CardHeader className="border-b border-stone-100 pb-4">
                   <CardTitle className="flex items-center gap-2 text-xl">
                     <MessageSquare
-                      className="h-5 w-5 text-emerald-600"
+                      className="h-5 w-5 text-lime-700"
                       aria-hidden="true"
                     />
                     Send Us a Message
@@ -201,13 +201,13 @@ export default function ContactPage() {
                 <CardContent className="pt-6">
                   {submitted ? (
                     <div className="flex flex-col items-center py-10 text-center">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-lime-100 text-lime-700">
                         <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
                       </div>
-                      <h3 className="mt-4 text-xl font-bold text-slate-900">
+                      <h3 className="mt-4 text-xl font-bold text-zinc-950">
                         Thanks for reaching out!
                       </h3>
-                      <p className="mt-2 max-w-md text-sm text-slate-600">
+                      <p className="mt-2 max-w-md text-sm text-zinc-600">
                         Your message has been sent. Our support team will reply
                         to your email shortly.
                       </p>
@@ -246,14 +246,14 @@ export default function ContactPage() {
                       <div className="space-y-1.5">
                         <label
                           htmlFor="contact-topic"
-                          className="block text-sm font-medium text-slate-700"
+                          className="block text-sm font-medium text-zinc-700"
                         >
                           Topic
                         </label>
                         <select
                           id="contact-topic"
                           disabled={isSubmitting}
-                          className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 disabled:bg-slate-100"
+                          className="h-10 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-zinc-950 transition-colors focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-500/25 disabled:bg-stone-100"
                           {...register("topic")}
                         >
                           <option value="BOOKING">Booking &amp; Payment Support</option>
@@ -266,7 +266,7 @@ export default function ContactPage() {
                       <div className="space-y-1.5">
                         <label
                           htmlFor="contact-message"
-                          className="block text-sm font-medium text-slate-700"
+                          className="block text-sm font-medium text-zinc-700"
                         >
                           Message
                         </label>
@@ -275,7 +275,7 @@ export default function ContactPage() {
                           rows={5}
                           disabled={isSubmitting}
                           placeholder="Tell us how we can help..."
-                          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 disabled:bg-slate-100"
+                          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 transition-colors focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-500/25 disabled:bg-stone-100"
                           {...register("message")}
                         />
                         {errors.message?.message ? (
@@ -302,37 +302,37 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-xl border border-slate-200 bg-slate-900 p-6 text-white shadow-sm sm:p-7">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+              <div className="rounded-xl border border-stone-200 bg-zinc-950 p-6 text-white shadow-sm sm:p-7">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-lime-400/15 text-lime-400">
                   <Clock className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h2 className="mt-4 text-lg font-bold">Support Hours</h2>
-                <p className="mt-1 text-sm text-slate-300">
+                <p className="mt-1 text-sm text-stone-300">
                   Our team is available across peak match hours every day.
                 </p>
 
-                <dl className="mt-5 space-y-3 border-t border-slate-800 pt-5 text-sm">
+                <dl className="mt-5 space-y-3 border-t border-zinc-900 pt-5 text-sm">
                   <div className="flex items-center justify-between">
-                    <dt className="text-slate-400">Saturday – Thursday</dt>
+                    <dt className="text-zinc-400">Saturday – Thursday</dt>
                     <dd className="font-semibold text-white">09:00 – 22:00</dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-slate-400">Friday</dt>
+                    <dt className="text-zinc-400">Friday</dt>
                     <dd className="font-semibold text-white">14:00 – 22:00</dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-slate-400">Typical Response</dt>
-                    <dd className="font-semibold text-emerald-400">Under 3 hours</dd>
+                    <dt className="text-zinc-400">Typical Response</dt>
+                    <dd className="font-semibold text-lime-400">Under 3 hours</dd>
                   </div>
                 </dl>
               </div>
 
               <Card>
                 <CardContent className="space-y-3 p-6">
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-zinc-950">
                     Need to book a turf right now?
                   </h2>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-zinc-600">
                     Skip the wait — browse live hourly slots and lock in your
                     pitch directly online.
                   </p>
@@ -352,7 +352,7 @@ export default function ContactPage() {
         </section>
 
         {/* FAQ */}
-        <section className="border-t border-slate-200 bg-white">
+        <section className="border-t border-stone-200 bg-white">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
             <FaqSection
               title="Common Support Questions"

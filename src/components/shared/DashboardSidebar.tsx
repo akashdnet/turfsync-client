@@ -184,14 +184,14 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
   const navItems = ROLE_NAV_ITEMS[role];
 
   const renderSidebarContent = (onNavigate?: () => void) => (
-    <div className="flex h-full flex-col bg-slate-900 text-slate-200">
-      <div className="flex h-16 items-center justify-between border-b border-slate-800 px-5">
+    <div className="flex h-full flex-col bg-zinc-950 text-stone-200">
+      <div className="flex h-16 items-center justify-between border-b border-zinc-900 px-5">
         <Link
           href="/"
           onClick={onNavigate}
-          className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+          className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 rounded-lg"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-400 text-zinc-950">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -208,7 +208,7 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
             </svg>
           </span>
           <span className="text-lg font-bold tracking-tight text-white">
-            Turf<span className="text-emerald-400">Sync</span>
+            Turf<span className="text-lime-400">Sync</span>
           </span>
         </Link>
 
@@ -216,14 +216,14 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
           type="button"
           onClick={() => setMobileOpen(false)}
           aria-label="Close navigation menu"
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden cursor-pointer"
+          className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-900 hover:text-white lg:hidden cursor-pointer"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
       <div className="px-4 pt-5 pb-2">
-        <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+        <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
           {role === "PLAYER"
             ? "Player Menu"
             : role === "OWNER"
@@ -246,10 +246,10 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
               onClick={onNavigate}
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400",
                 isActive
-                  ? "bg-emerald-600 text-white shadow-sm"
-                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  ? "bg-lime-400 text-zinc-950 shadow-sm"
+                  : "text-stone-300 hover:bg-zinc-900 hover:text-white"
               )}
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -259,25 +259,25 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
         })}
       </nav>
 
-      <div className="border-t border-slate-800 p-4 space-y-3">
+      <div className="border-t border-zinc-900 p-4 space-y-3">
         {mounted && user ? (
-          <div className="rounded-lg bg-slate-800/80 p-3">
+          <div className="rounded-lg bg-zinc-900/80 p-3">
             <div className="flex items-center justify-between gap-2">
               <p className="truncate text-sm font-semibold text-white">
                 {user.name}
               </p>
               <StatusBadge value={user.role} />
             </div>
-            <p className="mt-1 truncate text-xs text-slate-400">{user.email}</p>
+            <p className="mt-1 truncate text-xs text-zinc-400">{user.email}</p>
           </div>
         ) : (
-          <div className="h-14 animate-pulse rounded-lg bg-slate-800" />
+          <div className="h-14 animate-pulse rounded-lg bg-zinc-900" />
         )}
 
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-800/50 px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-rose-500/40 hover:bg-rose-500/15 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 cursor-pointer"
+          className="flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900/50 px-3 py-2 text-sm font-medium text-stone-200 transition-colors hover:border-rose-500/40 hover:bg-rose-500/15 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 cursor-pointer"
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
           <span>Logout</span>
@@ -288,9 +288,9 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
 
   return (
     <>
-      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200 bg-white px-4 lg:hidden">
+      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-stone-200 bg-white px-4 lg:hidden">
         <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-400 text-zinc-950">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -306,8 +306,8 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
               <circle cx="12" cy="12" r="2.5" />
             </svg>
           </span>
-          <span className="text-base font-bold tracking-tight text-slate-900">
-            Turf<span className="text-emerald-600">Sync</span>
+          <span className="text-base font-bold tracking-tight text-zinc-950">
+            Turf<span className="text-lime-700">Sync</span>
           </span>
         </Link>
 
@@ -316,7 +316,7 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
           onClick={() => setMobileOpen(true)}
           aria-label="Open navigation menu"
           aria-expanded={mobileOpen}
-          className="inline-flex items-center justify-center rounded-lg p-2 text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer"
+          className="inline-flex items-center justify-center rounded-lg p-2 text-zinc-700 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 cursor-pointer"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -329,7 +329,7 @@ export function DashboardSidebar({ role }: DashboardSidebarProps) {
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Dashboard menu">
           <div
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-zinc-950/60 backdrop-blur-xs"
             aria-hidden="true"
             onClick={() => setMobileOpen(false)}
           />

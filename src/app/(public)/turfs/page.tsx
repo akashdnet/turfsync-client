@@ -188,13 +188,13 @@ function TurfsListingContent() {
   return (
     <div className="flex flex-1 flex-col">
       {/* Dark Banner Header */}
-      <section className="relative overflow-hidden bg-slate-900 text-white">
+      <section className="relative overflow-hidden bg-zinc-950 text-white">
         <div
           className="pointer-events-none absolute inset-0 opacity-15"
           aria-hidden="true"
           style={{
             backgroundImage:
-              "linear-gradient(to right, #10b981 1px, transparent 1px), linear-gradient(to bottom, #10b981 1px, transparent 1px)",
+              "linear-gradient(to right, #a3e635 1px, transparent 1px), linear-gradient(to bottom, #a3e635 1px, transparent 1px)",
             backgroundSize: "44px 44px",
           }}
         />
@@ -203,14 +203,14 @@ function TurfsListingContent() {
             <div className="max-w-2xl space-y-3">
               <Badge
                 variant="slate"
-                className="border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+                className="border-lime-400/40 bg-lime-400/15 text-lime-300"
               >
                 Explore Venues
               </Badge>
               <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
                 Find Your Next Pitch
               </h1>
-              <p className="text-sm text-slate-300 sm:text-base">
+              <p className="text-sm text-stone-300 sm:text-base">
                 Filter verified football, cricket, badminton, and tennis grounds
                 by area, sport, or hourly BDT rate.
               </p>
@@ -228,10 +228,10 @@ function TurfsListingContent() {
                     }
                     className={cn(
                       "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400",
                       isActive
-                        ? "border-emerald-500 bg-emerald-600 text-white"
-                        : "border-slate-700 bg-slate-800/80 text-slate-200 hover:border-emerald-500 hover:text-emerald-300"
+                        ? "border-lime-400 bg-lime-400 text-zinc-950"
+                        : "border-zinc-700 bg-zinc-900/80 text-stone-200 hover:border-lime-400 hover:text-lime-300"
                     )}
                   >
                     {chip.label}
@@ -252,19 +252,19 @@ function TurfsListingContent() {
           />
 
           {!isLoading && !isError && meta ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-zinc-600">
               <p>
                 Showing{" "}
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-zinc-950">
                   {turfs.length}
                 </span>{" "}
                 of{" "}
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-zinc-950">
                   {meta.total}
                 </span>{" "}
                 {meta.total === 1 ? "venue" : "venues"}
                 {isFetching ? (
-                  <span className="ml-2 text-xs text-slate-400">
+                  <span className="ml-2 text-xs text-zinc-400">
                     Refreshing...
                   </span>
                 ) : null}
@@ -326,13 +326,13 @@ function TurfsListingContent() {
         )}
 
         {/* Popular Areas Quick Jump */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-zinc-950">
                 Jump by Area
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-zinc-500">
                 Quickly browse venues in popular neighborhoods.
               </p>
             </div>
@@ -348,11 +348,11 @@ function TurfsListingContent() {
                     className={cn(
                       "inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                       isSelected
-                        ? "border-emerald-600 bg-emerald-50 text-emerald-800"
-                        : "border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/50"
+                        ? "border-lime-500 bg-lime-50 text-lime-900"
+                        : "border-stone-200 bg-stone-50 text-zinc-700 hover:border-lime-300 hover:bg-lime-50/60"
                     )}
                   >
-                    <MapPin className="h-3 w-3 text-emerald-600" aria-hidden="true" />
+                    <MapPin className="h-3 w-3 text-lime-700" aria-hidden="true" />
                     {area}
                   </button>
                 );
@@ -362,17 +362,17 @@ function TurfsListingContent() {
         </section>
 
         {/* Host CTA Banner */}
-        <section className="overflow-hidden rounded-2xl bg-slate-900 p-7 text-white sm:p-10">
+        <section className="overflow-hidden rounded-2xl bg-zinc-950 p-7 text-white sm:p-10">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="flex items-start gap-4">
-              <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 sm:flex">
+              <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-lime-400/15 text-lime-400 sm:flex">
                 <Building2 className="h-6 w-6" aria-hidden="true" />
               </div>
               <div className="space-y-1.5">
                 <h2 className="text-xl font-bold sm:text-2xl">
                   Own a sports turf or planning a tournament?
                 </h2>
-                <p className="max-w-xl text-sm text-slate-300">
+                <p className="max-w-xl text-sm text-stone-300">
                   List your ground to accept online BDT bookings, or reach out
                   to our team for custom event scheduling.
                 </p>
@@ -387,7 +387,7 @@ function TurfsListingContent() {
               <Link href="/contact">
                 <Button
                   variant="outline"
-                  className="border-slate-600 bg-slate-800 text-white hover:bg-slate-700 hover:text-white"
+                  className="border-zinc-600 bg-zinc-900 text-white hover:bg-zinc-700 hover:text-white"
                 >
                   Contact Us
                 </Button>

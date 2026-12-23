@@ -78,9 +78,9 @@ export function SlotPicker({
         <div className="w-full max-w-xs space-y-1.5">
           <label
             htmlFor="booking-date"
-            className="flex items-center gap-1.5 text-sm font-medium text-slate-700"
+            className="flex items-center gap-1.5 text-sm font-medium text-zinc-700"
           >
-            <CalendarDays className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+            <CalendarDays className="h-4 w-4 text-lime-700" aria-hidden="true" />
             Select Date
           </label>
           <input
@@ -95,41 +95,41 @@ export function SlotPicker({
                 onSlotSelect(null);
               }
             }}
-            className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            className="h-10 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-zinc-950 transition-colors focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-500/25"
           />
         </div>
 
         {!isLoading && !isError ? (
-          <p className="text-sm text-slate-600">
-            <span className="font-semibold text-emerald-700">
+          <p className="text-sm text-zinc-600">
+            <span className="font-semibold text-lime-700">
               {availableCount}
             </span>{" "}
             of {allSlots.length} slots open
             {isFetching ? (
-              <span className="ml-2 text-xs text-slate-400">Updating...</span>
+              <span className="ml-2 text-xs text-zinc-400">Updating...</span>
             ) : null}
           </p>
         ) : null}
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+      <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-600">
         <span className="inline-flex items-center gap-1.5">
           <span
-            className="h-3 w-3 rounded border border-emerald-300 bg-white"
+            className="h-3 w-3 rounded border border-lime-300 bg-white"
             aria-hidden="true"
           />
           Available
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span
-            className="h-3 w-3 rounded border border-emerald-600 bg-emerald-600"
+            className="h-3 w-3 rounded border border-lime-500 bg-lime-400"
             aria-hidden="true"
           />
           Selected
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span
-            className="h-3 w-3 rounded border border-slate-200 bg-slate-100"
+            className="h-3 w-3 rounded border border-stone-200 bg-stone-100"
             aria-hidden="true"
           />
           Booked
@@ -177,12 +177,12 @@ export function SlotPicker({
                 onClick={() => onSlotSelect(isSelected ? null : slot)}
                 className={cn(
                   "flex h-11 items-center justify-center gap-1.5 rounded-lg border px-2 text-xs font-semibold transition-colors",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-1",
                   isBooked
-                    ? "cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 line-through"
+                    ? "cursor-not-allowed border-stone-200 bg-stone-100 text-zinc-400 line-through"
                     : isSelected
-                      ? "cursor-pointer border-emerald-600 bg-emerald-600 text-white shadow-sm"
-                      : "cursor-pointer border-emerald-200 bg-white text-slate-800 hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-800"
+                      ? "cursor-pointer border-lime-500 bg-lime-400 text-zinc-950 shadow-sm"
+                      : "cursor-pointer border-lime-300 bg-white text-zinc-900 hover:border-lime-400 hover:bg-lime-50 hover:text-lime-900"
                 )}
               >
                 {isBooked ? (
@@ -191,7 +191,7 @@ export function SlotPicker({
                   <Clock
                     className={cn(
                       "h-3.5 w-3.5 shrink-0",
-                      isSelected ? "text-emerald-100" : "text-emerald-600"
+                      isSelected ? "text-zinc-900" : "text-lime-700"
                     )}
                     aria-hidden="true"
                   />

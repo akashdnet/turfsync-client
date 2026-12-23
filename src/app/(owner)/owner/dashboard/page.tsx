@@ -44,10 +44,10 @@ export default function OwnerDashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
             Owner Dashboard
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-zinc-600">
             Monitor venue performance, pending booking requests, and revenue in
             BDT (৳).
           </p>
