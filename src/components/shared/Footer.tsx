@@ -88,6 +88,14 @@ export function Footer() {
                   Contact Support
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/privacy"
+                  className="text-slate-400 transition-colors hover:text-emerald-400"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
             </ul>
           </div>
 
