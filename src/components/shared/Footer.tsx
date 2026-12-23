@@ -159,7 +159,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-900 pt-6 text-xs text-zinc-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-800 pt-6 text-xs text-zinc-400 sm:flex-row">
           <p>&copy; {year} TurfSync. All rights reserved.</p>
           <p>
             Football · Cricket · Badminton · Tennis across Bangladesh

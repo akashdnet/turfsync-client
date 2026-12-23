@@ -71,7 +71,7 @@ const SPORT_CATEGORIES: ReadonlyArray<{
     surface: "Indoor netted box arena",
     tagline: "Shock-absorbent turf mats with netting, lighting, and team dugouts.",
     rateHint: "From ৳2,400/hr",
-    pillClass: "bg-sky-500 text-white",
+    pillClass: "bg-sky-400 text-zinc-950",
   },
   {
     type: "BADMINTON",
@@ -79,7 +79,7 @@ const SPORT_CATEGORIES: ReadonlyArray<{
     surface: "BWF mat & wooden courts",
     tagline: "Glare-free indoor lighting with air-conditioned spaces for rallies.",
     rateHint: "From ৳1,200/hr",
-    pillClass: "bg-teal-600 text-white",
+    pillClass: "bg-teal-400 text-zinc-950",
   },
   {
     type: "TENNIS",
@@ -350,7 +350,7 @@ export default function HomePage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-2">
-                <span className="mr-1 text-xs font-medium uppercase tracking-wider text-zinc-400">
+                <span className="mr-1 text-xs font-medium uppercase tracking-wider text-stone-300">
                   Quick filter:
                 </span>
                 {SPORT_CHIPS.map((chip) => (
